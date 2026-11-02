@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+    <meta name="theme-color" content="#061532">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="DormFlow — Student Housing & Maintenance Portal">
+    <title>DormFlow — Student Housing & Maintenance Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+
+<body>
+
+    <!-- ============================================================
+     SVG ICON SPRITE — Inline, offline, zero CDN
+     ============================================================ -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <defs>
+            <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </symbol>
+            <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4v16" />
+                <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+                <path d="M2 17h20" />
+                <path d="M6 8v9" />
+            </symbol>
+            <symbol id="i-table-cells" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+            </symbol>
+            <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </symbol>
+            <symbol id="i-user-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+            </symbol>
+            <symbol id="i-comments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </symbol>
+            <symbol id="i-file-invoice-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <path d="M9 15h6" />
+            </symbol>
+            <symbol id="i-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+            </symbol>
+            <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z" />
+                <line x1="8" y1="8" x2="16" y2="8" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+                <line x1="8" y1="16" x2="12" y2="16" />
+            </symbol>
+            <symbol id="i-chart-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+            </symbol>
+            <symbol id="i-chart-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+            </symbol>
+            <symbol id="i-file-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="M9 15l3 3 3-3" />
+            </symbol>
+            <symbol id="i-clipboard-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="2" width="8" height="4" rx="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <path d="M9 12h6M9 16h6" />
+            </symbol>
+            <symbol id="i-pen-to-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+            </symbol>
+            <symbol id="i-user-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </symbol>
+            <symbol id="i-right-from-bracket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+            </symbol>
+            <symbol id="i-right-to-bracket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" y1="12" x2="3" y2="12" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+            </symbol>
+            <symbol id="i-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </symbol>
+            <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </symbol>
+            <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+            </symbol>
+            <symbol id="i-file-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="M9 15l3 3 3-3" />
+            </symbol>
+            <symbol id="i-floppy-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+            </symbol>
+            <symbol id="i-paper-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </symbol>
+            <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+            </symbol>
+            <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                <path
+                    d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+            </symbol>
+            <symbol id="i-circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" />
+            </symbol>
+            <symbol id="i-circle-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </symbol>
+            <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+            </symbol>
+            <symbol id="i-circle-xmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+            </symbol>
+            <symbol id="i-triangle-exclamation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+            </symbol>
+            <symbol id="i-circle-notch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 1 10 10" />
+            </symbol>
+            <symbol id="i-circle-exclamation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </symbol>
+            <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+            </symbol>
+            <symbol id="i-user-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+            </symbol>
+            <symbol id="i-comment-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <circle cx="8" cy="10" r="0.5" fill="currentColor" />
+                <circle cx="12" cy="10" r="0.5" fill="currentColor" />
+                <circle cx="16" cy="10" r="0.5" fill="currentColor" />
+            </symbol>
+            <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+            </symbol>
+            <symbol id="i-cloud-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9" />
+                <polyline points="16 16 12 12 8 16" />
+                <line x1="12" y1="12" x2="12" y2="21" />
+            </symbol>
+            <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+            </symbol>
+            <symbol id="i-hand-holding-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h5l3 4 3-4h4l3 3v5H2z" />
+                <path d="M12 2v6" />
+                <path d="M9 5l3-3 3 3" />
+            </symbol>
+            <symbol id="i-money-bill-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M6 12h.01M18 12h.01" />
+            </symbol>
+            <symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <polyline points="9 16 11 18 15 14" />
+            </symbol>
+            <symbol id="i-toolbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
+                <path d="M6 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6" />
+            </symbol>
+            <symbol id="i-screwdriver-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </symbol>
+            <symbol id="i-user-graduate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </symbol>
+            <symbol id="i-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <polyline points="17 11 19 13 23 9" />
+            </symbol>
+            <symbol id="i-list-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6l3 3 3-3" />
+                <path d="M3 14l3 3 3-3" />
+                <line x1="12" y1="7" x2="21" y2="7" />
+                <line x1="12" y1="15" x2="21" y2="15" />
+            </symbol>
+            <symbol id="i-door-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 4h3a2 2 0 0 1 2 2v14" />
+                <path d="M2 20h3" />
+                <path d="M13 20h9" />
+                <path d="M10 12v.01" />
+                <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.562Z" />
+            </symbol>
+            <symbol id="i-window-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+            </symbol>
+            <symbol id="i-border-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+            </symbol>
+            <symbol id="i-toilet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 9a3 3 0 0 1 6 0v7h1v4H8v-4h1z" />
+                <path d="M5 9h14" />
+            </symbol>
+            <symbol id="i-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <polyline points="22 6 12 13 2 6" />
+            </symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </symbol>
+            <symbol id="i-location-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+            </symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+            </symbol>
+            <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z" />
+            </symbol>
+            <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </symbol>
+            <symbol id="i-magnifying-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </symbol>
+            <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+            </symbol>
+            <symbol id="i-eye-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+            </symbol>
+            <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+            </symbol>
+            <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+            </symbol>
+            <symbol id="i-building-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="2" width="14" height="20" rx="1" />
+                <path d="M17 8h4v14h-4" />
+                <path d="M7 6h2M7 10h2M7 14h2M7 18h2" />
+            </symbol>
+            <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="1.5" />
+                <circle cx="17.5" cy="10.5" r="1.5" />
+                <circle cx="8.5" cy="7.5" r="1.5" />
+                <circle cx="6.5" cy="12.5" r="1.5" />
+                <path
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </symbol>
+            <symbol id="i-address-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </symbol>
+            <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </symbol>
+            <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </symbol>
+            <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+            </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+            </symbol>
+            <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5" />
+                <polyline points="5 12 12 5 19 12" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- DYNAMIC ISLAND TOAST -->
+    <div id="dynamicIsland" class="dynamic-island" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- LANDING -->
+    <div id="landingModule" class="landing-module">
+        <input type="checkbox" id="lpNavToggle" class="lp-nav-toggle" aria-hidden="true">
+        <label class="lp-drawer-overlay" for="lpNavToggle"></label>
+
+        <!-- NAV -->
+        <header class="lp-nav" id="lpNav">
+            <a class="lp-brand" href="#" onclick="lpTop(); return false;">
+                <span class="lp-brand-icon"><svg class="icon"><use href="#i-building-user"></use></svg></span>
+                <span class="lp-brand-name">DormFlow</span>
+            </a>
+            <nav class="lp-nav-links" aria-label="Main">
+                <a href="#" onclick="lpTop(); return false;">Home</a>
+                <a href="#" onclick="lpGo('roomsSection'); return false;">Rooms</a>
+                <a href="#" onclick="lpGo('aboutUsSection'); return false;">Features</a>
+                <a href="#" onclick="lpGo('contactSection'); return false;">Contact</a>
+            </nav>
+            <div class="lp-nav-actions">
+                <button class="lp-icon-btn" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="icon theme-icon"><use href="#i-moon"></use></svg></button>
+                <button class="lp-btn lp-btn-ghost lp-hide-sm" onclick="openAuthModule('login')">Sign In</button>
+                <label class="lp-burger" for="lpNavToggle" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+            </div>
+        </header>
+        <div class="lp-drawer">
+            <a href="#" onclick="lpTop(); return false;">Home</a>
+            <a href="#" onclick="lpGo('roomsSection'); return false;">Rooms</a>
+            <a href="#" onclick="lpGo('aboutUsSection'); return false;">Features</a>
+            <a href="#" onclick="lpGo('contactSection'); return false;">Contact</a>
+            <a href="#" class="lp-drawer-cta alt" onclick="lpCloseDrawer(); openAuthModule('login'); return false;">Sign In</a>
+        </div>
+
+        <!-- HERO -->
+        <section class="lp-hero" id="lpHome">
+            <div class="lp-hero-bg" aria-hidden="true"><span class="lp-glow g1"></span><span class="lp-glow g2"></span></div>
+            <div class="lp-hero-cols">
+                <div class="lp-hero-left">
+                    <div class="lp-eyebrow"><span class="lp-dot"></span> Student housing, simplified</div>
+                    <h1 id="landingHeroTitle" class="lp-hero-title">Student Housing & Maintenance Portal</h1>
+                    <p id="landingHeroSub" class="lp-hero-sub">Streamlined room assignments, automated utility billing, and
+                        fast maintenance response — all in one beautifully simple platform.</p>
+                    <div class="lp-hero-actions">
+                        <button class="lp-btn lp-btn-primary lp-btn-lg" onclick="openAuthModule('login')">
+                            <svg class="icon"><use href="#i-rocket"></use></svg> Sign In
+                        </button>
+                        <button class="lp-btn lp-btn-ghost lp-btn-lg" onclick="lpGo('aboutUsSection')">
+                            Explore features <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                        </button>
+                    </div>
+                    <div class="lp-trust">
+                        <span class="lp-trust-badge"><svg class="icon"><use href="#i-check"></use></svg> Live room availability</span>
+                        <span class="lp-trust-badge"><svg class="icon"><use href="#i-check"></use></svg> Automated billing</span>
+                        <span class="lp-trust-badge"><svg class="icon"><use href="#i-check"></use></svg> Built-in support chat</span>
+                    </div>
+                    <div class="lp-stats">
+                        <div class="lp-stat"><div class="lp-stat-value" id="heroStatRooms">—</div><div class="lp-stat-label">Rooms</div></div>
+                        <div class="lp-stat"><div class="lp-stat-value" id="heroStatBeds">—</div><div class="lp-stat-label">Beds</div></div>
+                        <div class="lp-stat"><div class="lp-stat-value">24/7</div><div class="lp-stat-label">Support</div></div>
+                    </div>
+                </div>
+                <div class="lp-hero-right" aria-hidden="true">
+                    <div class="lp-illus">
+                        <div class="lp-ring r1"></div><div class="lp-ring r2"></div><div class="lp-ring r3"></div>
+                        <div class="lp-core"><svg class="icon"><use href="#i-building-user"></use></svg></div>
+                        <div class="lp-chip c1"><svg class="icon"><use href="#i-bed"></use></svg></div>
+                        <div class="lp-chip c2"><svg class="icon"><use href="#i-file-invoice-dollar"></use></svg></div>
+                        <div class="lp-chip c3"><svg class="icon"><use href="#i-wrench"></use></svg></div>
+                        <div class="lp-chip c4"><svg class="icon"><use href="#i-comments"></use></svg></div>
+                        <div class="lp-float-card fc1">
+                            <span class="lp-fc-icon"><svg class="icon"><use href="#i-check"></use></svg></span>
+                            <div><div class="lp-fc-title">Room approved</div><div class="lp-fc-sub">Bed assigned instantly</div></div>
+                        </div>
+                        <div class="lp-float-card fc2">
+                            <span class="lp-fc-icon"><svg class="icon"><use href="#i-file-invoice-dollar"></use></svg></span>
+                            <div><div class="lp-fc-title">Bill generated</div><div class="lp-fc-sub">Electric + water, computed</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT PREVIEW -->
+            <div class="lp-window" aria-hidden="true">
+                <div class="lp-win-bar"><i></i><i></i><i></i><span>DormFlow — Dashboard preview</span></div>
+                <div class="lp-win-body">
+                    <div class="lp-win-side">
+                        <div class="lp-win-brand"><b></b><span></span></div>
+                        <div class="lp-win-pill active"></div><div class="lp-win-pill"></div><div class="lp-win-pill"></div>
+                        <div class="lp-win-pill"></div><div class="lp-win-pill short"></div>
+                    </div>
+                    <div class="lp-win-main">
+                        <div class="lp-win-stats">
+                            <div class="lp-win-stat"><small>Occupancy</small><div class="bar w70"></div></div>
+                            <div class="lp-win-stat"><small>Billing</small><div class="bar w50"></div></div>
+                            <div class="lp-win-stat"><small>Repairs</small><div class="bar w30"></div></div>
+                        </div>
+                        <div class="lp-win-panels">
+                            <div class="lp-win-chart">
+                                <i style="height:38%"></i><i style="height:58%"></i><i style="height:46%"></i><i style="height:74%"></i>
+                                <i style="height:62%"></i><i style="height:88%"></i><i style="height:70%"></i>
+                            </div>
+                            <div class="lp-win-rows">
+                                <div></div><div></div><div></div><div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOMS -->
+        <section class="lp-section" id="roomsSection">
+            <div class="lp-section-header lp-with-filters">
+                <div>
+                    <div class="lp-tag">Available now</div>
+                    <h2 class="lp-section-title">Room Units</h2>
+                    <p class="lp-section-sub">Browse every room, check open beds in real time, and pick the one that fits you.</p>
+                </div>
+                <div class="filter-row lp-filters">
+                    <div class="search-input-wrap">
+                        <svg class="icon"><use href="#i-magnifying-glass"></use></svg>
+                        <input type="text" id="landingSearch" placeholder="Search rooms..." oninput="debouncedRenderLanding()">
+                    </div>
+                    <div class="msel-slot" id="landingFilter" data-all="All Rooms" data-on="renderLanding" data-opts="Available Only|available,Fully Booked|full,Under Maintenance|maintenance"></div>
+                    <div class="msel-slot" id="landingLayout" data-all="All class types" data-on="renderLanding" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                    <div class="msel-slot" id="landingBeds" data-all="Any number of beds" data-on="renderLanding" data-opts="1 bed|1,2 beds|2,3 beds|3,4 beds|4,5 beds|5,6 beds|6,7 beds|7,8 beds|8"></div>
+                    <div class="msel-slot" id="landingTaken" data-all="Any occupied beds" data-on="renderLanding" data-opts="None occupied (empty)|0,1 occupied|1,2 occupied|2,3 occupied|3,4 occupied|4,5 occupied|5,6 occupied|6,7 occupied|7,8 occupied|8"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                </div>
+            </div>
+            <div id="landingPriceFilter" class="room-price-filter"></div>
+            <div id="landingRoomCatalogGrid" class="room-catalog-grid"></div>
+        </section>
+
+        <div class="lp-divider"></div>
+
+        <!-- FEATURES / ABOUT -->
+        <section id="aboutUsSection" class="lp-section" style="display:none;">
+            <div class="lp-section-header">
+                <div>
+                    <div class="lp-tag">About DormFlow</div>
+                    <h2 class="lp-section-title">Student housing, reimagined for the modern campus.</h2>
+                    <p class="lp-section-sub" id="aboutUsContent">DormFlow unifies room assignments, utility billing,
+                        maintenance requests, and payment tracking into a single, beautifully simple platform.</p>
+                </div>
+            </div>
+            <div class="lp-feature-grid">
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-bed"></use></svg></div>
+                        <h3 class="lp-feature-title">Smart Room Assignment</h3>
+                        <p class="lp-feature-desc">Visual bed-slot picking with real-time availability across every dormitory room.</p>
+                    </div>
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-file-invoice-dollar"></use></svg></div>
+                        <h3 class="lp-feature-title">Automated Billing</h3>
+                        <p class="lp-feature-desc">Generate utility bills instantly from meter readings — electricity and water, computed accurately.</p>
+                    </div>
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-wrench"></use></svg></div>
+                        <h3 class="lp-feature-title">Fast Repairs</h3>
+                        <p class="lp-feature-desc">Submit maintenance tickets with urgency levels and track resolution in real time.</p>
+                    </div>
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-chart-line"></use></svg></div>
+                        <h3 class="lp-feature-title">Financial Insights</h3>
+                        <p class="lp-feature-desc">Monitor earnings, deposits, unpaid bills, and occupancy — all from one dashboard.</p>
+                    </div>
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-comments"></use></svg></div>
+                        <h3 class="lp-feature-title">Built-in Support Chat</h3>
+                        <p class="lp-feature-desc">Real-time messaging between tenants, admins, and repairmen. No third-party tools needed.</p>
+                    </div>
+                    <div class="lp-feature">
+                        <div class="lp-feature-icon"><svg class="icon"><use href="#i-user-shield"></use></svg></div>
+                        <h3 class="lp-feature-title">Role-Based Access</h3>
+                        <p class="lp-feature-desc">Five-tier permission system with secure approval workflow and complete audit logging.</p>
+                    </div>
+            </div>
+
+            <div class="lp-section-header lp-steps-head">
+                <div>
+                    <div class="lp-tag">How it works</div>
+                    <h2 class="lp-section-title">From sign-up to move-in in three steps.</h2>
+                </div>
+            </div>
+            <div class="lp-steps">
+                <div class="lp-step"><span class="lp-step-num">1</span><h3>Get your System ID</h3><p>The dorm team creates your account and gives you your System ID and a temporary password.</p></div>
+                <div class="lp-step"><span class="lp-step-num">2</span><h3>Pick your bed</h3><p>Browse rooms, choose an open bed, and submit your application online.</p></div>
+                <div class="lp-step"><span class="lp-step-num">3</span><h3>Live hassle-free</h3><p>Pay bills, file repairs, and chat with support — all from one place.</p></div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="lp-cta">
+            <div class="lp-cta-inner">
+                <h2 class="lp-cta-title">Ready to find your room?</h2>
+                <p class="lp-cta-sub">Ask the dorm office for your System ID, sign in, and start exploring available beds today.</p>
+                <div class="lp-hero-actions lp-center">
+                    <button class="lp-btn lp-btn-invert lp-btn-lg" onclick="openAuthModule('login')">Sign In <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contactSection" class="lp-section" style="display:none;">
+            <div class="lp-section-header">
+                <div>
+                    <div class="lp-tag">Get in touch</div>
+                    <h2 class="lp-section-title">Contact Us</h2>
+                </div>
+            </div>
+            <div class="lp-contact-grid">
+                    <div class="lp-contact-card" id="contactEmailCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-envelope"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Email</span><a id="contactEmailValue" href="#" class="lp-contact-value"></a></div>
+                    </div>
+                    <div class="lp-contact-card" id="contactPhoneCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-phone"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Phone</span><a id="contactPhoneValue" href="#" class="lp-contact-value"></a></div>
+                    </div>
+                    <div class="lp-contact-card" id="contactAddressCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-location-dot"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Address</span><span id="contactAddressValue" class="lp-contact-value"></span></div>
+                    </div>
+                    <div class="lp-contact-card" id="contactHoursCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-clock"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Office Hours</span><span id="contactHoursValue" class="lp-contact-value"></span></div>
+                    </div>
+                    <div class="lp-contact-card" id="contactFacebookCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-facebook"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Facebook</span><a id="contactFacebookValue" href="#" target="_blank" rel="noopener" class="lp-contact-value">Visit Page</a></div>
+                    </div>
+                    <div class="lp-contact-card" id="contactInstagramCard" style="display:none;">
+                        <div class="lp-contact-icon"><svg class="icon"><use href="#i-instagram"></use></svg></div>
+                        <div class="lp-contact-info"><span class="lp-contact-label">Instagram</span><a id="contactInstagramValue" href="#" target="_blank" rel="noopener" class="lp-contact-value">Visit Profile</a></div>
+                    </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="lp-footer">
+            <div class="lp-footer-inner">
+                <div class="lp-footer-brand"><span class="lp-brand-icon"><svg class="icon"><use href="#i-building-user"></use></svg></span> DormFlow</div>
+                <nav class="lp-footer-links" aria-label="Footer">
+                    <a href="#" onclick="lpGo('roomsSection'); return false;">Rooms</a>
+                    <a href="#" onclick="lpGo('aboutUsSection'); return false;">Features</a>
+                    <a href="#" onclick="lpGo('contactSection'); return false;">Contact</a>
+                    <a href="#" onclick="openAuthModule('login'); return false;">Sign In</a>
+                </nav>
+                <p class="lp-footer-copy">© <span id="footerYear"></span> DormFlow — Student Housing & Maintenance Portal. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <button class="lp-backtop" id="lpBackTop" onclick="lpTop()" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"></use></svg></button>
+    </div>
+
+    <!-- AUTH -->
+    <div id="authModule" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <button class="glass-icon-btn" onclick="showLandingPage()" aria-label="Back"><svg class="icon">
+                        <use href="#i-arrow-left"></use>
+                    </svg></button>
+                <div class="brand-logo"><svg class="icon">
+                        <use href="#i-building-user"></use>
+                    </svg><span class="brand-text">DormFlow</span></div>
+                <button class="glass-icon-btn" onclick="toggleTheme()" aria-label="Theme"><svg class="icon theme-icon">
+                        <use href="#i-moon"></use>
+                    </svg></button>
+            </div>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" autocomplete="on" novalidate>
+                <div class="form-group">
+                    <label id="userLabel" for="authUsername">System ID</label>
+                    <input type="text" id="authUsername" placeholder="e.g., TENT-00001" required autocomplete="username"
+                        autocapitalize="characters" spellcheck="false" maxlength="20">
+                    <small class="form-hint" id="userIdHint">Enter your assigned DormFlow ID.</small>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="authPassword" placeholder="••••••••" required minlength="8"
+                            autocomplete="current-password">
+                        <button type="button" class="password-toggle"
+                            onclick="togglePasswordVisibility('authPassword', this)" tabindex="-1"
+                            aria-label="Show password"><svg class="icon">
+                                <use href="#i-eye"></use>
+                            </svg></button>
+                    </div>
+                    <div class="forgot-row" id="forgotRow"><a href="#" onclick="openForgotModal(); return false;">Forgot password?</a></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APP LAYOUT -->
+    <div id="appLayout" class="app-layout">
+        <button type="button" class="top-profile-chip" id="topProfileChip" onclick="switchTab('profile', document.getElementById('nav-profile'))" aria-label="Open my profile">
+            <span class="tpc-avatar"><img id="topProfileAvatar" src="" alt=""><svg class="icon tpc-fallback"><use href="#i-user"></use></svg></span>
+            <span class="tpc-text"><b id="topProfileName">User</b><small id="topProfileRole">Role</small></span>
+        </button>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-scroll">
+                <div class="brand-logo sidebar-brand"><svg class="icon">
+                        <use href="#i-building-user"></use>
+                    </svg><span class="brand-text">DormFlow</span><button type="button" class="sidebar-hide-btn" onclick="toggleSidebarHidden()" title="Hide sidebar" aria-label="Hide sidebar"><svg class="icon"><use href="#i-bars"></use></svg></button></div>
+                <div class="compact-user-card top-profile"
+                    onclick="switchTab('profile', document.getElementById('nav-profile'))">
+                    <img id="sideAvatar" src="" alt="avatar" loading="lazy">
+                    <div class="compact-user-info">
+                        <div id="displayUser">User</div>
+                        <div id="displayRole">Role</div>
+                    </div>
+                    <svg class="icon" style="font-size:10px;">
+                        <use href="#i-chevron-right"></use>
+                    </svg>
+                </div>
+                <div class="sync-indicator" id="syncIndicator">
+                    <span class="sync-dot"></span>
+                    <span class="sync-text" id="syncText">Up to date</span>
+                    <span class="sync-time" id="syncTime"></span>
+                </div>
+                <nav class="sidebar-menu">
+                    <div class="nav-group-label">Main</div>
+                    <div class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard', this)"><svg
+                            class="icon">
+                            <use href="#i-house"></use>
+                        </svg> <span>Dashboard</span></div>
+                    <div class="nav-item" id="nav-occupancy" onclick="switchTab('occupancy', this)"><svg class="icon">
+                            <use href="#i-table-cells"></use>
+                        </svg> <span>Occupancy</span></div>
+                    <div class="nav-item" id="nav-apply" onclick="switchTab('apply', this)"><svg class="icon">
+                            <use href="#i-bed"></use>
+                        </svg> <span>Rooms</span><span class="nav-badge" id="appBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-group-label">Operations</div>
+                    <div class="nav-item" id="nav-approvals" onclick="switchTab('approvals', this)"><svg class="icon">
+                            <use href="#i-user-shield"></use>
+                        </svg> <span>Approvals</span><span class="nav-badge" id="approvalBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-item" id="nav-moveouts" onclick="switchTab('moveouts', this)" style="display:none;"><svg class="icon">
+                            <use href="#i-door-open"></use>
+                        </svg> <span>Move-outs</span><span class="nav-badge" id="moveoutBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-item" id="nav-accounts" onclick="switchTab('accounts', this)" style="display:none;"><svg class="icon">
+                            <use href="#i-user-shield"></use>
+                        </svg> <span>Accounts</span></div>
+                    <div class="nav-item" id="nav-maintenance" onclick="switchTab('maintenance', this)"><svg
+                            class="icon">
+                            <use href="#i-wrench"></use>
+                        </svg> <span>Repairs</span><span class="nav-badge" id="repairsBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-item" id="nav-messages" onclick="switchTab('messages', this)"><svg class="icon">
+                            <use href="#i-comments"></use>
+                        </svg> <span>Support</span><span class="nav-badge" id="supportBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-group-label" id="nav-group-financials">Financials</div>
+                    <div class="nav-item" id="nav-billing" onclick="switchTab('billing', this)"><svg class="icon">
+                            <use href="#i-file-invoice-dollar"></use>
+                        </svg> <span>Billing</span></div>
+                    <div class="nav-item" id="nav-history" onclick="switchTab('history', this)"><svg class="icon">
+                            <use href="#i-credit-card"></use>
+                        </svg> <span>Payments</span><span class="nav-badge" id="paymentBadge"
+                            style="display:none;">0</span></div>
+                    <div class="nav-item" id="nav-receipts" onclick="switchTab('receipts', this)"><svg class="icon">
+                            <use href="#i-receipt"></use>
+                        </svg> <span>Receipts</span></div>
+                    <div class="nav-item" id="nav-summary" onclick="switchTab('summary', this)"><svg class="icon">
+                            <use href="#i-chart-pie"></use>
+                        </svg> <span>Summary</span></div>
+                    <div class="nav-item" id="nav-ledger" onclick="switchTab('ledger', this)" style="display:none;"><svg class="icon">
+                            <use href="#i-hand-holding-dollar"></use>
+                        </svg> <span>Expenses & Refunds</span></div>
+                    <div class="nav-group-label" id="nav-group-admin">Admin</div>
+                    <div class="nav-item" id="nav-reports" onclick="switchTab('reports', this)"><svg class="icon">
+                            <use href="#i-file-export"></use>
+                        </svg> <span>Reports</span></div>
+                    <div class="nav-item" id="nav-audit" onclick="switchTab('audit', this)"><svg class="icon">
+                            <use href="#i-clipboard-list"></use>
+                        </svg> <span>Audit Log</span></div>
+                    <div class="nav-item" id="nav-suspensions" onclick="switchTab('suspensions', this)" style="display:none;"><svg class="icon">
+                            <use href="#i-user-slash"></use>
+                        </svg> <span>Suspensions</span></div>
+                    <div class="nav-item" id="nav-landing-editor" onclick="switchTab('landing-editor', this)"><svg
+                            class="icon">
+                            <use href="#i-pen-to-square"></use>
+                        </svg> <span>Landing</span></div>
+                    <div class="nav-group-label">Account</div>
+                    <div class="nav-item" id="nav-profile" onclick="switchTab('profile', this)"><svg class="icon">
+                            <use href="#i-user-gear"></use>
+                        </svg> <span>Profile</span></div>
+                    <button class="btn btn-danger btn-block btn-sm sign-out-btn" onclick="handleLogout()"><svg
+                            class="icon">
+                            <use href="#i-right-from-bracket"></use>
+                        </svg> <span>Sign Out</span></button>
+                </nav>
+            </div>
+        </aside>
+        <button type="button" class="glass-icon-btn sidebar-show-btn" id="sidebarShowBtn" onclick="toggleSidebarHidden()" title="Show sidebar" aria-label="Show sidebar"><svg class="icon"><use href="#i-bars"></use></svg></button>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()" aria-label="Menu"><svg
+                class="icon">
+                <use href="#i-bars"></use>
+            </svg></button>
+        <main class="main-wrapper">
+            <div id="tab-dashboard" class="tab-content active">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Good day, <span id="dashGreetingName">—</span></h1>
+                        <p class="page-subtitle">Last updated: <span id="lastRefreshTime">—</span></p>
+                    </div>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"
+                            aria-label="Refresh"><svg class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button><span id="superAdminBadge" class="badge badge-purple"
+                            style="display: none;">SUPER ADMIN</span></div>
+                </div>
+                <div class="stats-grid" id="dashStats"></div>
+                <div id="dueNoticesContainer"></div>
+                <div id="section-student-category">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-user-graduate"></use>
+                        </svg> Tenant Room Applications</h3>
+                    <div class="card">
+                        <div class="card-toolbar filter-bar">
+                            <div class="search-input-wrap"><svg class="icon">
+                                    <use href="#i-magnifying-glass"></use>
+                                </svg><input type="text" id="dashAppSearch" placeholder="Search by name or ID..."
+                                    oninput="debouncedDashboard()"></div>
+                            <div class="msel-slot" id="dashAppStatus" data-all="All statuses" data-on="renderDashboardCategories" data-opts="Pending|PENDING,Approved|APPROVED,Rejected|REJECTED,Left room|VACATED"></div>
+                            <div class="msel-slot" id="dashRoom" data-all="All rooms" data-on="renderDashboardCategories" data-opts=""></div>
+                            <div class="msel-slot" id="dashLayout" data-all="All class types" data-on="renderDashboardCategories" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                            <label class="date-field"><span>Move-in date</span><input type="date" id="dashDate" class="glass-select" onchange="renderDashboardCategories()" aria-label="Move-in date"></label>
+                            <button type="button" class="glass-btn btn-sm btn-clear" onclick="dashClearFilters()">Clear filters</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tenant</th>
+                                        <th>Room & Bed</th>
+                                        <th>Move-in</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashStudentTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div id="section-repairman-category">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-screwdriver-wrench"></use>
+                        </svg> Maintenance & Repair Log</h3>
+                    <div class="card">
+                        <div class="card-toolbar filter-bar">
+                            <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="dashRepSearch" placeholder="Search ticket, room, issue..." oninput="debouncedDashboard()"></div>
+                            <div class="msel-slot" id="dashRepStatus" data-all="All statuses" data-on="renderDashboardCategories" data-opts="Pending|PENDING,In progress|IN PROGRESS,Resolved|RESOLVED,Cancelled|CANCELLED"></div>
+                            <div class="msel-slot" id="dashRepUrgency" data-all="Any urgency" data-on="renderDashboardCategories" data-opts="High|High,Medium|Medium,Low|Low"></div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ticket</th>
+                                        <th>Room</th>
+                                        <th>Issue</th>
+                                        <th>Urgency</th>
+                                        <th>Assigned</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashRepairmanTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div id="section-admin-category">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-user-check"></use>
+                        </svg> Approved Occupancy Records</h3>
+                    <div class="card">
+                        <div class="card-toolbar filter-bar">
+                            <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="dashOccSearch" placeholder="Search tenant or room..." oninput="debouncedDashboard()"></div>
+                            <div class="msel-slot" id="dashOccRoom" data-all="All rooms" data-on="renderDashboardCategories" data-opts=""></div>
+                            <div class="msel-slot" id="dashOccLayout" data-all="All class types" data-on="renderDashboardCategories" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                            <div class="msel-slot" id="dashOccStatus" data-all="All statuses" data-on="renderDashboardCategories" data-opts="Active|active,Due soon|due_soon,Overdue|overdue"></div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tenant</th>
+                                        <th>Room</th>
+                                        <th>Monthly Rate</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashAdminTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-occupancy" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Occupancy</h1>
+                        <p class="page-subtitle">Live room availability grid</p>
+                    </div><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="card">
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="occSearch" placeholder="Search room or tenant..." oninput="renderOccupancyGrid()"></div>
+                        <div class="msel-slot" id="occStatus" data-all="All statuses" data-on="renderOccupancyGrid" data-opts="Available|available,Occupied|occupied,Full|full,Maintenance|maintenance"></div>
+                        <div class="msel-slot" id="occRoom" data-all="All rooms" data-on="renderOccupancyGrid" data-opts=""></div>
+                        <div class="msel-slot" id="occLayout" data-all="All class types" data-on="renderOccupancyGrid" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="occBeds" data-all="Any number of beds" data-on="renderOccupancyGrid" data-opts="1 bed|1,2 beds|2,3 beds|3,4 beds|4,5 beds|5,6 beds|6,7 beds|7,8 beds|8"></div>
+                        <div class="msel-slot" id="occTaken" data-all="Any occupied beds" data-on="renderOccupancyGrid" data-opts="None occupied (empty)|0,1 occupied|1,2 occupied|2,3 occupied|3,4 occupied|4,5 occupied|5,6 occupied|6,7 occupied|7,8 occupied|8"></div>
+                        <div class="msel-slot" id="occTenant" data-all="All tenants" data-on="renderOccupancyGrid" data-opts=""></div>
+                        <div class="msel-slot" id="occHas" data-all="Any occupancy" data-on="renderOccupancyGrid" data-opts="With tenants|has,Empty rooms|empty"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="occClear()">Clear filters</button>
+                        <span class="muted-note" id="occCount"></span>
+                    </div>
+                    <div class="legend-row"><span class="badge badge-approved">Available</span><span
+                            class="badge badge-info">Occupied</span><span class="badge badge-danger">Full</span><span
+                            class="badge badge-warning">Maintenance</span></div>
+                    <div class="occupancy-grid" id="occupancyGrid"></div>
+                </div>
+            </div>
+
+            <div id="tab-apply" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Room Units</h1>
+                </div>
+                <div class="card" id="studentApplyPanel">
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="appRoomSearch" placeholder="Search rooms or tenants..."
+                                oninput="debouncedRenderAppRoomCatalog()"></div>
+                        <div class="msel-slot" id="appRoomFilter" data-all="Any availability" data-on="renderAppRoomCatalog" data-opts="Available Only|available,Fully Booked|full"></div>
+                        <div class="msel-slot" id="appRoomPick" data-all="All rooms" data-on="renderAppRoomCatalog" data-opts=""></div>
+                        <div class="msel-slot" id="appRoomLayout" data-all="All class types" data-on="renderAppRoomCatalog" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="appRoomBeds" data-all="Any number of beds" data-on="renderAppRoomCatalog" data-opts="1 bed|1,2 beds|2,3 beds|3,4 beds|4,5 beds|5,6 beds|6,7 beds|7,8 beds|8"></div>
+                        <div class="msel-slot" id="appRoomTaken" data-all="Any occupied beds" data-on="renderAppRoomCatalog" data-opts="None occupied (empty)|0,1 occupied|1,2 occupied|2,3 occupied|3,4 occupied|4,5 occupied|5,6 occupied|6,7 occupied|7,8 occupied|8"></div>
+                        <div class="msel-slot" id="appRoomTenant" data-all="All tenants" data-on="renderAppRoomCatalog" data-opts=""></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div id="appRoomPriceFilter" class="room-price-filter"></div>
+                    <div id="appRoomCatalogGrid" class="room-catalog-grid no-pad"></div>
+                </div>
+                <div class="card" id="myApplicationCard" style="display:none;">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-circle-info"></use>
+                        </svg> My Current Application</h3>
+                    <div id="myApplicationContent"></div>
+                </div>
+                <div id="pendingAppsContainer"></div>
+                <div class="card">
+                    <div class="card-toolbar">
+                        <h3 class="section-heading" style="margin:0;"><svg class="icon">
+                                <use href="#i-list-check"></use>
+                            </svg> Applications</h3>
+                        <div class="row-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg
+                                    class="icon">
+                                    <use href="#i-rotate"></use>
+                                </svg></button><button class="glass-btn" onclick="exportApplicationsPDF()"><svg
+                                    class="icon">
+                                    <use href="#i-file-arrow-down"></use>
+                                </svg> <span>Export</span></button></div>
+                    </div>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="masterAppSearch" placeholder="Search tenant, room or bed..."
+                                oninput="debouncedRenderApplications()"></div>
+                        <div class="msel-slot" id="masterAppStatus" data-all="All Status" data-on="renderApplications" data-opts="Pending|PENDING,Approved|APPROVED,Rejected|REJECTED,Left room|VACATED"></div>
+                        <div class="msel-slot" id="masterAppTenant" data-all="All tenants" data-on="renderApplications" data-opts=""></div>
+                        <div class="msel-slot" id="masterAppRoom" data-all="All rooms" data-on="renderApplications" data-opts=""></div>
+                        <div class="msel-slot" id="masterAppLayout" data-all="All class types" data-on="renderApplications" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="masterAppBed" data-all="All beds" data-on="renderApplications" data-opts=""></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tenant</th>
+                                    <th>Room & Bed</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-approvals" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Approvals</h1>
+                        <p class="page-subtitle" id="approvalSubtitle">Accounts and applications waiting for approval.</p>
+                    </div><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="card">
+                    <div class="mh-tabs" id="approvalTabs"></div>
+                    <div class="notes-hint" id="approvalNote"></div>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="apprSearch" placeholder="Search name or ID..."
+                                oninput="debouncedApprovals()"></div>
+                        <div class="msel-slot" id="apprType" data-all="All requests" data-on="apprReload" data-opts="Account registrations|account,Room applications|application"></div>
+                        <div class="date-range"><label class="date-field"><span>Submitted from</span><input type="date" id="apprFrom" class="glass-select" onchange="apprReload()" aria-label="Submitted from"></label><label class="date-field"><span>to</span><input type="date" id="apprTo" class="glass-select" onchange="apprReload()" aria-label="Submitted to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Submitted</th>
+                                    <th>Deadline / Decision</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="approvalsTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="approvalsPager" class="mh-pager"></div>
+                </div>
+            </div>
+
+            <div id="tab-billing" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Billing</h1>
+                    <div class="page-actions">
+                        <button class="glass-btn" onclick="manualRefresh(this)"><svg class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button>
+                        <button class="btn btn-primary btn-sm" id="generateBillBtn" onclick="openBillModal()"><svg
+                                class="icon">
+                                <use href="#i-plus"></use>
+                            </svg> <span>Generate</span></button>
+                        <button class="glass-btn" onclick="exportBillsPDF()"><svg class="icon">
+                                <use href="#i-file-arrow-down"></use>
+                            </svg></button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="billSearch" placeholder="Search..."
+                                oninput="debouncedRenderBills()"></div>
+                        <div class="msel-slot" id="billMonth" data-all="All Months" data-on="renderBills" data-opts=""></div>
+                        <div class="msel-slot" id="billStatus" data-all="All status" data-on="renderBills" data-opts="Paid|paid,Unpaid|unpaid,Overdue|overdue,Awaiting approval|waiting"></div>
+                        <div class="msel-slot" id="billFTenant" data-all="All tenants" data-on="renderBills" data-opts=""></div>
+                        <div class="msel-slot" id="billFRoom" data-all="All rooms" data-on="renderBills" data-opts=""></div>
+                        <div class="msel-slot" id="billFLayout" data-all="All class types" data-on="renderBills" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="billType" data-all="All types" data-on="renderBills" data-opts="Rent only|rent,Rent + utilities|utilities"></div>
+                        <div class="date-range"><label class="date-field"><span>Due from</span><input type="date" id="billFrom" class="glass-select" onchange="renderBills()" aria-label="Due from"></label><label class="date-field"><span>to</span><input type="date" id="billTo" class="glass-select" onchange="renderBills()" aria-label="Due to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bill No</th>
+                                    <th>Tenant</th>
+                                    <th>Room</th>
+                                    <th>Period</th>
+                                    <th class="right">Rent</th>
+                                    <th class="right">Utilities</th>
+                                    <th class="right">Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="billsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-maintenance" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Repairs</h1>
+                </div>
+                <div class="card" id="studentRepairPanel">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-wrench"></use>
+                        </svg> Request a Repair</h3>
+                    <form onsubmit="submitRepair(event)" class="grid-form">
+                        <div class="form-group"><label for="repairRoomNum">Room Number</label><input type="text"
+                                id="repairRoomNum" placeholder="e.g. 101" required></div>
+                        <div class="form-group"><label for="repairDesc">Issue Description</label><input type="text"
+                                id="repairDesc" placeholder="e.g. Broken AC fan" required maxlength="1000"></div>
+                        <div class="form-group"><label for="repairCategory">Category</label><select id="repairCategory">
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Aircon">Air Conditioning</option>
+                                <option value="Carpentry">Carpentry</option>
+                                <option value="Other">Other</option>
+                            </select></div>
+                        <div class="form-group"><label for="repairUrgency">Urgency</label><select id="repairUrgency">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select></div>
+                        <button type="submit" class="btn btn-warning full"><svg class="icon">
+                                <use href="#i-plus"></use>
+                            </svg> <span>Submit Ticket</span></button>
+                    </form>
+                </div>
+            <div class="card" id="mhPanel" style="display:none;">
+                <div class="card-toolbar">
+                    <h3 class="section-heading" style="margin:0;"><svg class="icon">
+                            <use href="#i-clipboard-list"></use>
+                        </svg> Maintenance Overview</h3>
+                    <div class="row-actions"><button type="button" class="btn btn-primary btn-sm" onclick="openInspectionStart()"><svg class="icon">
+                                <use href="#i-plus"></use>
+                            </svg> <span>Start inspection</span></button></div>
+                </div>
+                <p class="notes-hint">Rooms are inspected only before they are used or when a repair is requested. Nothing is scheduled automatically.</p>
+                <div id="mhTiles" class="mh-tiles"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead id="mhListHead"></thead>
+                        <tbody id="mhListBody"></tbody>
+                    </table>
+                </div>
+                <div id="mhPager" class="mh-pager"></div>
+            </div>
+
+            <div class="card" id="inspPanel" style="display:none;">
+                <div class="card-toolbar">
+                    <h3 class="section-heading" style="margin:0;"><svg class="icon">
+                            <use href="#i-list-check"></use>
+                        </svg> Inspections</h3>
+                </div>
+                <div class="search-bar filter-bar">
+                    <div class="search-input-wrap"><svg class="icon">
+                            <use href="#i-magnifying-glass"></use>
+                        </svg><input type="text" id="inspRoom" placeholder="Room ID..." oninput="debouncedInspections()"></div>
+                    <div class="msel-slot" id="inspStatus" data-all="All status" data-on="inspReload" data-opts="In progress|in_progress,Completed|completed,Cancelled|cancelled"></div>
+                    <div class="msel-slot" id="inspType" data-all="All types" data-on="inspReload" data-opts="Before occupancy|pre_occupancy,Tenant repair request|maintenance_request,Repair follow-up|follow_up,Other|other"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>#</th><th>Room</th><th>Type</th><th>Status</th><th>Outcome</th><th>Inspector</th><th>Started</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="inspTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="inspPager" class="mh-pager"></div>
+            </div>
+
+                <div class="card">
+                    <div class="card-toolbar">
+                        <h3 class="section-heading" style="margin:0;"><svg class="icon">
+                                <use href="#i-toolbox"></use>
+                            </svg> Ticket Log</h3>
+                        <div class="row-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg
+                                    class="icon">
+                                    <use href="#i-rotate"></use>
+                                </svg></button><button class="glass-btn" onclick="exportRepairsPDF()"><svg class="icon">
+                                    <use href="#i-file-arrow-down"></use>
+                                </svg></button></div>
+                    </div>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="repairSearch" placeholder="Search..."
+                                oninput="debouncedRenderRepairs()"></div>
+                        <div class="msel-slot" id="repairStatus" data-all="All Status" data-on="renderRepairs" data-opts="Pending|PENDING,In Progress|IN PROGRESS,Resolved|RESOLVED,Cancelled|CANCELLED"></div>
+                        <div class="msel-slot" id="repairUrgencyFilter" data-all="All Urgency" data-on="renderRepairs" data-opts="Low|Low,Medium|Medium,High|High"></div>
+                        <div class="msel-slot" id="repairAssignmentFilter" data-all="All Tickets" data-on="renderRepairs" data-opts="My Tickets|mine,Unassigned|unassigned,Assigned|assigned"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket</th>
+                                    <th>Reported By</th>
+                                    <th>Room</th>
+                                    <th>Issue</th>
+                                    <th>Category</th>
+                                    <th>Urgency</th>
+                                    <th>Assigned</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="repairsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-messages" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Support</h1>
+                        <p class="page-subtitle">Chat with admins, tenants, or repairmen.</p>
+                    </div><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="card chat-card">
+                    <div class="chat-container">
+                        <div class="contacts-panel">
+                            <div class="contacts-header"><svg class="icon">
+                                    <use href="#i-address-book"></use>
+                                </svg> Contacts</div>
+                            <div class="contact-search"><input type="search" id="contactSearch" placeholder="Search contacts…" maxlength="60"
+                                    autocomplete="off" aria-label="Search contacts" oninput="renderContacts()"></div>
+                            <div id="contactsList"></div>
+                        </div>
+                        <div class="chat-main">
+                            <div class="chat-header-bar"><svg class="icon">
+                                    <use href="#i-user"></use>
+                                </svg><span id="chatHeaderName">Select a contact</span></div>
+                            <div id="chatBox" class="chat-box"></div>
+                            <form onsubmit="sendMessage(event)" class="chat-form">
+                                <input type="text" id="chatInput" placeholder="Type your message..." maxlength="2000">
+                                <button type="submit" class="btn btn-primary" aria-label="Send"><svg class="icon">
+                                        <use href="#i-paper-plane"></use>
+                                    </svg></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-receipts" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Receipts</h1>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg
+                                class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button><button class="glass-btn" onclick="exportReceiptsPDF()" title="Download the receipts shown below as one PDF"><svg class="icon">
+                                <use href="#i-file-arrow-down"></use>
+                            </svg> <span>PDF</span></button><button class="glass-btn" onclick="printReceipts()" title="Print the receipts shown below"><span>Print</span></button></div>
+                </div>
+                <div class="card card-filterbar">
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="rcSearch" placeholder="Search receipt no, tenant or room..." oninput="renderReceipts()"></div>
+                        <div class="msel-slot" id="rcTenant" data-all="All tenants" data-on="renderReceipts" data-opts=""></div>
+                        <div class="msel-slot" id="rcRoom" data-all="All rooms" data-on="renderReceipts" data-opts=""></div>
+                        <div class="msel-slot" id="rcLayout" data-all="All class types" data-on="renderReceipts" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="rcType" data-all="All types" data-on="renderReceipts" data-opts=""></div>
+                        <div class="date-range"><label class="date-field"><span>Due from</span><input type="date" id="rcFrom" class="glass-select" onchange="renderReceipts()" aria-label="Due from"></label><label class="date-field"><span>to</span><input type="date" id="rcTo" class="glass-select" onchange="renderReceipts()" aria-label="Due to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="rcClear()">Clear filters</button>
+                        <span class="muted-note" id="rcCount"></span>
+                    </div>
+                </div>
+                <div id="receiptContainer"></div>
+            </div>
+
+            <div id="tab-history" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Payments</h1>
+                    <div class="page-actions">
+                        <button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button>
+                        <button class="btn btn-primary btn-sm" id="recordPaymentBtn" onclick="openPaymentModal()"
+                            style="display: none;"><svg class="icon">
+                                <use href="#i-plus"></use>
+                            </svg> <span>Record</span></button>
+                        <button class="glass-btn" onclick="exportPaymentsPDF()"><svg class="icon">
+                                <use href="#i-file-arrow-down"></use>
+                            </svg></button>
+                    </div>
+                </div>
+                <div id="paymentNoticesContainer"></div>
+                <div id="pendingPaymentsContainer"></div>
+                <div class="card">
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="paymentSearch" placeholder="Search..."
+                                oninput="debouncedRenderHistory()"></div>
+                        <div class="msel-slot" id="paymentStatus" data-all="All Status" data-on="renderHistory" data-opts="Pending|PENDING,Paid|PAID,Rejected|REJECTED"></div>
+                        <div class="msel-slot" id="payFTenant" data-all="All tenants" data-on="renderHistory" data-opts=""></div>
+                        <div class="msel-slot" id="payFType" data-all="All types" data-on="renderHistory" data-opts="Monthly Rent|rent,Security Deposit|deposit,Deposit Applied|deposit_used,Advance Payment|advance,Other Payment|other"></div>
+                        <div class="date-range"><label class="date-field"><span>Date from</span><input type="date" id="paymentFrom" class="glass-select" onchange="renderHistory()" aria-label="Date from"></label><label class="date-field"><span>to</span><input type="date" id="paymentTo" class="glass-select" onchange="renderHistory()" aria-label="Date to"></label></div>
+                        <div class="date-range"><label class="date-field"><span>Paid from ₱</span><input type="number" id="paymentMin" class="glass-select" min="0" step="0.01" inputmode="decimal" placeholder="Min" oninput="debouncedRenderHistory()" aria-label="Minimum amount paid"></label><label class="date-field"><span>to ₱</span><input type="number" id="paymentMax" class="glass-select" min="0" step="0.01" inputmode="decimal" placeholder="Max" oninput="debouncedRenderHistory()" aria-label="Maximum amount paid"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Tenant</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th class="right">Amount</th>
+                                    <th>Status</th>
+                                    <th>Deposit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-summary" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Summary</h1>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg
+                                class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button><button class="glass-btn" onclick="downloadSummaryPDF()"><svg class="icon">
+                                <use href="#i-file-arrow-down"></use>
+                            </svg> <span>Download</span></button></div>
+                </div>
+                <div class="card sum-filter">
+                    <div class="sum-filter-grid">
+                        <div class="sum-field"><span>Tenant</span><div class="msel-slot" id="summaryTenant" data-all="All tenants" data-on="renderSummary" data-opts=""></div></div>
+                        <div class="sum-field"><span>Room</span><div class="msel-slot" id="summaryRoom" data-all="All rooms" data-on="renderSummary" data-opts=""></div></div>
+                        <div class="sum-field"><span>Class type</span><div class="msel-slot" id="summaryLayout" data-all="All class types" data-on="renderSummary" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div></div>
+                        <label class="sum-field"><span>Period</span>
+                            <select id="summaryPeriod" class="glass-select" onchange="onSummaryPeriodChange()">
+                                <option value="all">All time</option>
+                                <option value="today">Today</option>
+                                <option value="last_7">Last 7 days</option>
+                                <option value="last_30">Last 30 days</option>
+                                <option value="this_month">This month</option>
+                                <option value="last_month">Last month</option>
+                                <option value="this_quarter">This quarter</option>
+                                <option value="this_year">This year</option>
+                                <option value="last_year">Last year</option>
+                                <option value="month">Pick a month…</option>
+                                <option value="custom">Custom range…</option>
+                            </select></label>
+                        <label class="sum-field" id="summaryMonthField" style="display:none;"><span>Month</span>
+                            <input type="month" id="summaryMonth" class="sum-input" onchange="renderSummary()"></label>
+                        <label class="sum-field" id="summaryFromField" style="display:none;"><span>From</span>
+                            <input type="date" id="summaryFrom" class="sum-input" onchange="renderSummary()"></label>
+                        <label class="sum-field" id="summaryToField" style="display:none;"><span>To</span>
+                            <input type="date" id="summaryTo" class="sum-input" onchange="renderSummary()"></label>
+                    </div>
+                    <div class="sum-quick" id="summaryQuick"><span class="q-label">Quick view</span>
+                        <button type="button" data-p="all" class="on" onclick="setSummaryPeriod('all')">All time</button>
+                        <button type="button" data-p="today" onclick="setSummaryPeriod('today')">Today</button>
+                        <button type="button" data-p="last_7" onclick="setSummaryPeriod('last_7')">Last 7 days</button>
+                        <button type="button" data-p="last_30" onclick="setSummaryPeriod('last_30')">Last 30 days</button>
+                        <button type="button" data-p="this_month" onclick="setSummaryPeriod('this_month')">This month</button>
+                        <button type="button" data-p="last_month" onclick="setSummaryPeriod('last_month')">Last month</button>
+                        <button type="button" data-p="this_year" onclick="setSummaryPeriod('this_year')">This year</button>
+                        <button type="button" class="glass-btn sum-reset btn-clear" onclick="resetSummaryFilters()"><span>Clear filters</span></button>
+                    </div>
+                    <div class="sum-chips" id="summaryScopeInfo"></div>
+                </div>
+                <div class="summary-stats" id="summaryStats"></div>
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3 class="section-heading"><svg class="icon">
+                                <use href="#i-chart-line"></use>
+                            </svg> Monthly Earnings</h3>
+                        <div class="chart-wrap"><canvas id="chartEarnings"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <h3 class="section-heading"><svg class="icon">
+                                <use href="#i-chart-pie"></use>
+                            </svg> Payment Status</h3>
+                        <div class="chart-wrap"><canvas id="chartPayments"></canvas></div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-receipt"></use>
+                        </svg> Recent payments</h3>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="sumRecentSearch" placeholder="Search tenant or ID..." oninput="renderSummaryRecent()"></div>
+                        <div class="msel-slot" id="sumRecentStatus" data-all="All status" data-on="renderSummaryRecent" data-opts="Paid|PAID,Pending|PENDING,Rejected|REJECTED"></div>
+                        <div class="msel-slot" id="sumRecentType" data-all="All types" data-on="renderSummaryRecent" data-opts="Monthly Rent|rent,Security Deposit|deposit,Deposit Applied|deposit_used,Advance Payment|advance,Other Payment|other"></div>
+                        <div class="msel-slot" id="sumRecentTenant" data-all="All tenants" data-on="renderSummaryRecent" data-opts=""></div>
+                        <div class="date-range"><label class="date-field"><span>Date from</span><input type="date" id="sumRecentFrom" class="glass-select" onchange="renderSummaryRecent()" aria-label="Date from"></label><label class="date-field"><span>to</span><input type="date" id="sumRecentTo" class="glass-select" onchange="renderSummaryRecent()" aria-label="Date to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                        <span class="muted-note" id="sumRecentCount"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Tenant</th><th>Type</th><th class="right">Amount</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="summaryRecentBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-reports" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Reports</h1>
+                        <p class="page-subtitle">Filter, analyze and export dormitory records. Reports are read-only.</p>
+                    </div><button class="glass-icon-btn" onclick="repApply()" title="Refresh report"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="rep-ovbar">
+                    <label class="rep-f"><span>Key figures period</span><select id="repOvPeriod" class="glass-select" onchange="repLoadOverview()">
+                        <option value="this_month">This month</option><option value="last_month">Last month</option><option value="this_year">This year</option><option value="all">All dates</option></select></label>
+                </div>
+                <div class="rep-overview" id="repOverview" aria-label="Key figures"></div>
+                <div class="card rep-bar">
+                    <div class="rep-step"><b>1</b> Choose a report</div>
+                    <div class="rep-tabs rep-cats" id="repCats" role="tablist" aria-label="Report categories"></div>
+                    <div class="rep-tabs" id="repTabs" role="tablist" aria-label="Reports in this category"></div>
+                    <div class="rep-step"><b>2</b> Set filters</div>
+                    <div class="rep-filters" id="repFilters"></div>
+                    <details class="rep-adv" id="repAdv" hidden>
+                        <summary>Advanced filters <span class="rep-count" id="repAdvCount" hidden></span></summary>
+                        <div class="rep-filters" id="repFiltersAdv"></div>
+                    </details>
+                    <div class="rep-actions">
+                        <button type="button" class="btn btn-primary" onclick="repApply()">Apply filters</button>
+                        <button type="button" class="btn btn-clear" onclick="repReset()">Clear filters <span class="rep-count" id="repActiveCount" hidden></span></button>
+                        <button type="button" class="btn" id="repExportBtn" onclick="repExport()"><svg class="icon"><use href="#i-download"></use></svg> Export this report (.xlsx)</button>
+                    </div>
+                    <div class="rep-applied" id="repApplied"></div>
+                </div>
+                <div id="repMsg" class="rep-msg" role="status" aria-live="polite"></div>
+                <div class="rep-step rep-step-out"><b>3</b> Preview results <span class="rep-step-sep">·</span> <b>4</b> Export <button type="button" class="btn btn-sm rep-viewbtn" id="repViewBtn" onclick="repToggleDetail()" hidden>Show full detail</button></div>
+                <div class="rep-cards" id="repCards"></div>
+                <div class="rep-legend" id="repLegend" hidden></div>
+                <details class="card rep-chartbox">
+                    <summary>Charts</summary>
+                    <div class="rep-charts" id="repCharts"></div>
+                </details>
+                <div class="card" id="repTableCard">
+                    <h3 class="section-heading" id="repTableTitle">Records</h3>
+                    <div class="table-wrap"><table><thead id="repHead"></thead><tbody id="repBody"></tbody></table></div>
+                    <div class="rep-pager" id="repPager"></div>
+                </div>
+                <div class="card" id="repNotesCard" style="display:none"><h3 class="section-heading">How these figures are calculated</h3><ul class="rep-notes" id="repNotes"></ul></div>
+                <details class="card rep-legacy">
+                    <summary>Quick text exports and room profitability (original)</summary>
+                    <div class="card">
+                    <h3 class="section-heading"><svg class="icon">
+                            <use href="#i-chart-line"></use>
+                        </svg> Room Profitability</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room</th>
+                                    <th>Type</th>
+                                    <th class="center">Occupancy</th>
+                                    <th class="right">Monthly Recurring</th>
+                                    <th class="right">Total Revenue</th>
+                                    <th class="center">Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="profitabilityTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card clickable" onclick="exportOccupancyPDF()"><span class="stat-label">Room
+                            Occupancy Summary</span>
+                        <div class="stat-card-action"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg> Download PDF</div>
+                    </div>
+                    <div class="stat-card clickable" onclick="exportOverduePDF()"><span class="stat-label">Overdue
+                            Balance Report</span>
+                        <div class="stat-card-action"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg> Download PDF</div>
+                    </div>
+                    <div class="stat-card clickable" onclick="exportResolvedRepairsPDF()"><span
+                            class="stat-label">Resolved Repair Log</span>
+                        <div class="stat-card-action"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg> Download PDF</div>
+                    </div>
+                    <div class="stat-card clickable" onclick="exportProfitabilityPDF()"><span class="stat-label">Room
+                            Profitability Report</span>
+                        <div class="stat-card-action"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg> Download PDF</div>
+                    </div>
+                    <div class="stat-card clickable" onclick="exportBillsPDF()"><span class="stat-label">Complete
+                            Billing Records</span>
+                        <div class="stat-card-action"><svg class="icon">
+                                <use href="#i-download"></use>
+                            </svg> Download PDF</div>
+                    </div>
+                </div>
+                </details>
+            </div>
+
+            <div id="tab-accounts" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Accounts</h1>
+                        <p class="page-subtitle">Create accounts and manage the ones you are allowed to. There is no public sign-up: every account starts here.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary btn-sm" onclick="openCreateAccountModal()"><svg class="icon"><use href="#i-plus"></use></svg> <span>Create account</span></button>
+                        <button class="glass-icon-btn" onclick="loadAccounts()" aria-label="Refresh"><svg class="icon"><use href="#i-rotate"></use></svg></button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="acctSearch" placeholder="Search System ID or name..." oninput="debouncedAccounts()"></div>
+                        <div class="msel-slot" id="acctRoleFilter" data-all="All types" data-on="acctReload" data-opts=""></div>
+                        <div class="msel-slot" id="acctStatusFilter" data-all="All statuses" data-on="acctReload" data-opts="Pending approval|pending_approval,Active|approved,Suspended|suspended,Rejected|rejected,Expired|expired,Voided|voided"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>System ID</th><th>Name</th><th>Type</th><th>Status</th><th>Created</th><th></th></tr>
+                            </thead>
+                            <tbody id="acctTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="acctPager" style="display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;"></div>
+                </div>
+            </div>
+
+            <div id="tab-suspensions" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Suspensions</h1>
+                        <p class="page-subtitle">Super Admin only. Give a warning (3 warnings = automatic suspension) or suspend directly for serious cases. Always state why; the person sees the reason.</p>
+                    </div><button class="glass-icon-btn" onclick="loadSuspensions()"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Warn or suspend an account</h3>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="suspendSearch" placeholder="Search name or System ID (min. 2 letters)..." oninput="debouncedSuspendSearch()"></div>
+                        <div class="msel-slot" id="susFindRole" data-all="All roles" data-on="runSuspendSearch" data-opts="Tenant|tenant,Repairman|repairman,Dorm admin|dorm_admin,System admin|system_admin"></div>
+                        <div class="msel-slot" id="susFindWarn" data-all="Any warnings" data-on="runSuspendSearch" data-opts="No warnings|0,1 warning|1,2 warnings (next one suspends)|2"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                        <span class="muted-note" id="susFindCount"></span>
+                    </div>
+                    <div id="suspendSearchResults" style="display:flex;flex-direction:column;gap:6px;margin-top:8px;"></div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <h3 class="card-title">Currently suspended</h3>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="susSearch" placeholder="Search name, System ID or reason..." oninput="renderSuspended()"></div>
+                        <div class="msel-slot" id="susRole" data-all="All roles" data-on="renderSuspended" data-opts=""></div>
+                        <div class="msel-slot" id="susBy" data-all="All staff" data-on="renderSuspended" data-opts=""></div>
+                        <div class="msel-slot" id="susWhen" data-all="Any time" data-on="renderSuspended" data-opts="Last 7 days|7,Last 30 days|30,Older than 30 days|old"></div>
+                        <div class="date-range"><label class="date-field"><span>Suspended from</span><input type="date" id="susFrom" class="glass-select" onchange="renderSuspended()" aria-label="Suspended from"></label><label class="date-field"><span>to</span><input type="date" id="susTo" class="glass-select" onchange="renderSuspended()" aria-label="Suspended to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                        <span class="muted-note" id="susCount"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Reason</th>
+                                    <th>Suspended</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="suspendedTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-ledger" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Expenses &amp; Refunds</h1>
+                        <p class="page-subtitle">Money going out: dorm expenses, tenant refunds and deposit deductions. Entries are never deleted, only voided with a reason.</p>
+                    </div>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button><button type="button" class="btn btn-primary" id="ledgerAddBtn" onclick="openLedgerModal()" style="display:none;">+ Record entry</button></div>
+                </div>
+                <div class="stats-grid" id="ledgerStats"></div>
+                <div class="card">
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="ledgerSearch" placeholder="Search entries…" maxlength="80"
+                                oninput="ledgerSearchDebounced()"></div>
+                        <div class="msel-slot" id="ledgerType" data-all="All types" data-on="ledgerReload" data-opts=""></div>
+                        <div class="msel-slot" id="ledgerCategory" data-all="All categories" data-on="ledgerReload" data-opts=""></div>
+                        <div class="msel-slot" id="ledgerTenant" data-all="All tenants" data-on="ledgerReload" data-opts=""></div>
+                        <div class="msel-slot" id="ledgerStatus" data-all="Active &amp; voided" data-on="ledgerReload" data-opts="Active only|active,Voided only|voided"></div>
+                        <div class="date-range"><label class="date-field led-date"><span>From</span><input type="date" id="ledgerFrom" class="glass-select" onchange="ledgerReload()"></label><label class="date-field led-date"><span>To</span><input type="date" id="ledgerTo" class="glass-select" onchange="ledgerReload()"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Entry</th>
+                                    <th>Category</th>
+                                    <th>Tenant</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledgerBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="led-pager" id="ledgerPager"></div>
+                </div>
+            </div>
+
+            <div id="tab-moveouts" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Move-out Requests</h1>
+                        <p class="page-subtitle">Tenants ask to leave here. Approve to check them out, settle the deposit (deductions and refund) and free the room. Nothing is ever deleted.</p>
+                    </div>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button></div>
+                </div>
+                <div class="stats-grid" id="moStats"></div>
+                <div class="card">
+                    <details class="mo-rules mo-rules-admin"><summary>House rules used for the deposit settlement</summary><ul id="moRules"></ul></details>
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="moSearch" placeholder="Search tenant, room, reference…" maxlength="80"
+                                oninput="moSearchSoon()"></div>
+                        <select id="moStatus" class="glass-select" onchange="moReload()" aria-label="Status">
+                            <option value="">All statuses</option>
+                            <option value="pending">Waiting for approval</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Declined</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="moClear()">Clear filters</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request</th>
+                                    <th>Tenant</th>
+                                    <th>Room</th>
+                                    <th>Reason &amp; date</th>
+                                    <th>Status</th>
+                                    <th>Settlement</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="moBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="led-pager" id="moPager"></div>
+                </div>
+            </div>
+
+            <div id="tab-audit" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Audit Log</h1>
+                    <div class="page-actions"><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg
+                                class="icon">
+                                <use href="#i-rotate"></use>
+                            </svg></button><button class="glass-btn" onclick="exportAuditPDF()"><svg class="icon">
+                                <use href="#i-file-arrow-down"></use>
+                            </svg></button></div>
+                </div>
+                <div class="card">
+                    <div class="search-bar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon">
+                                <use href="#i-magnifying-glass"></use>
+                            </svg><input type="text" id="auditSearch" placeholder="Search..."
+                                oninput="debouncedRenderAudit()"></div>
+                        <div class="msel-slot" id="auditUser" data-all="All users" data-on="renderAudit" data-opts=""></div>
+                        <div class="msel-slot" id="auditAction" data-all="All Actions" data-on="renderAudit" data-opts="Login|LOGIN,Register|REGISTER,Warning|WARN,Suspend|SUSPEND,Approve|APPROVE,Reject|REJECT,Room Add|ROOM_ADD,Room Edit|ROOM_EDIT,Room Delete|ROOM_DELETE,Bill|BILL,Payment|PAYMENT,Repair|REPAIR"></div>
+                        <div class="date-range"><label class="date-field"><span>Date from</span><input type="date" id="auditFrom" class="glass-select" onchange="renderAudit()" aria-label="Date from"></label><label class="date-field"><span>to</span><input type="date" id="auditTo" class="glass-select" onchange="renderAudit()" aria-label="Date to"></label></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="filtersClear(this)">Clear filters</button>
+                        <span class="muted-note" id="auditCount"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-landing-editor" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Landing Page</h1>
+                        <p class="page-subtitle">Edit hero, About Us, and Contact information.</p>
+                    </div><button class="glass-icon-btn" onclick="manualRefresh(this)"><svg class="icon">
+                            <use href="#i-rotate"></use>
+                        </svg></button>
+                </div>
+                <div class="card">
+                    <form onsubmit="saveLandingText(event)" class="stack-form">
+                        <h4 class="form-section-title"><svg class="icon">
+                                <use href="#i-pen-to-square"></use>
+                            </svg> Hero Section</h4>
+                        <div class="form-group"><label for="editHeroTitle">Hero Title</label><input type="text"
+                                id="editHeroTitle" required maxlength="200"></div>
+                        <div class="form-group"><label for="editHeroSub">Subtitle</label><textarea id="editHeroSub"
+                                rows="3" required maxlength="500"></textarea></div>
+                        <hr class="divider">
+                        <h4 class="form-section-title"><svg class="icon">
+                                <use href="#i-circle-info"></use>
+                            </svg> About Us</h4>
+                        <div class="form-group"><label for="editAboutUs">About Content</label><textarea id="editAboutUs"
+                                rows="6" maxlength="5000" placeholder="Write about DormFlow..."></textarea></div>
+                        <hr class="divider">
+                        <h4 class="form-section-title"><svg class="icon">
+                                <use href="#i-address-book"></use>
+                            </svg> Contact Information</h4>
+                        <div class="grid-2">
+                            <div class="form-group"><label for="editContactEmail">Email</label><input type="email"
+                                    id="editContactEmail" maxlength="120"></div>
+                            <div class="form-group"><label for="editContactPhone">Phone</label><input type="tel"
+                                    id="editContactPhone" maxlength="40"></div>
+                        </div>
+                        <div class="form-group"><label for="editContactAddress">Address</label><input type="text"
+                                id="editContactAddress" maxlength="200"></div>
+                        <div class="form-group"><label for="editContactHours">Office Hours</label><input type="text"
+                                id="editContactHours" maxlength="200"></div>
+                        <div class="grid-2">
+                            <div class="form-group"><label for="editContactFacebook">Facebook URL</label><input
+                                    type="url" id="editContactFacebook" maxlength="200"></div>
+                            <div class="form-group"><label for="editContactInstagram">Instagram URL</label><input
+                                    type="url" id="editContactInstagram" maxlength="200"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="saveLandingBtn"><svg class="icon">
+                                <use href="#i-floppy-disk"></use>
+                            </svg> <span>Save Landing Page</span></button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-toolbar">
+                        <h3 class="section-heading" style="margin:0;"><svg class="icon">
+                                <use href="#i-bed"></use>
+                            </svg> Room Catalog</h3>
+                        <button id="addRoomBtn" class="btn btn-success btn-sm" onclick="openRoomModal()"><svg class="icon">
+                                <use href="#i-plus"></use>
+                            </svg> <span>Add Room</span></button>
+                    </div>
+                    <div class="card-toolbar filter-bar">
+                        <div class="search-input-wrap"><svg class="icon"><use href="#i-magnifying-glass"></use></svg><input type="text" id="adminRoomSearch" placeholder="Search room, type or tenant..." oninput="renderAdminRoomsTable()"></div>
+                        <div class="msel-slot" id="adminRoomTenant" data-all="All tenants" data-on="renderAdminRoomsTable" data-opts=""></div>
+                        <div class="msel-slot" id="adminRoomPick" data-all="All rooms" data-on="renderAdminRoomsTable" data-opts=""></div>
+                        <div class="msel-slot" id="adminRoomLayout" data-all="All class types" data-on="renderAdminRoomsTable" data-opts="Standard|standard,Wide|wide,Bunk|bunk,Solo|solo,Cols (3 columns)|cols-3,Studio|studio"></div>
+                        <div class="msel-slot" id="adminRoomBeds" data-all="Any number of beds" data-on="renderAdminRoomsTable" data-opts="1 bed|1,2 beds|2,3 beds|3,4 beds|4,5 beds|5,6 beds|6,7 beds|7,8 beds|8"></div>
+                        <div class="msel-slot" id="adminRoomTaken" data-all="Any occupied beds" data-on="renderAdminRoomsTable" data-opts="None occupied (empty)|0,1 occupied|1,2 occupied|2,3 occupied|3,4 occupied|4,5 occupied|5,6 occupied|6,7 occupied|7,8 occupied|8"></div>
+                        <div class="msel-slot" id="adminRoomOcc" data-all="All occupancy" data-on="renderAdminRoomsTable" data-opts="With tenants|has,Empty rooms|empty,Fully booked|full"></div>
+                        <div class="msel-slot" id="adminRoomState" data-all="All statuses" data-on="renderAdminRoomsTable" data-opts="Active|active,Maintenance|maintenance"></div>
+                        <button type="button" class="glass-btn btn-sm btn-clear" onclick="adminRoomClear()">Clear filters</button>
+                        <span class="muted-note" id="adminRoomCount"></span>
+                    </div>
+                    <div id="adminRoomPriceFilter" class="room-price-filter"></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Preview</th>
+                                    <th>Room ID</th>
+                                    <th>Type</th>
+                                    <th>Class type</th>
+                                    <th class="center">Beds</th>
+                                    <th class="right">Rate</th>
+                                    <th class="right">Deposit</th>
+                                    <th>Tenants</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRoomsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-profile" class="tab-content">
+                <div class="page-header">
+                    <h1 class="page-title">Profile</h1>
+                </div>
+                <div class="card" id="myWarningsCard" style="margin-bottom:16px;display:none;"></div>
+                <div class="card">
+                    <div class="profile-avatar-row">
+                        <div class="avatar-frame" id="profileAvatarFrame">
+                            <img id="profileAvatarPreview" src="" class="avatar-img" alt="Profile photo">
+                            <div class="avatar-fallback" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></div>
+                        </div>
+                        <div class="photo-actions">
+                            <div class="photo-btn-row">
+                                <button type="button" class="glass-btn" onclick="document.getElementById('profileImageInput').click()">
+                                    <svg class="icon"><use href="#i-upload"></use></svg> <span id="profilePhotoLabel">Upload photo</span>
+                                </button>
+                                <button type="button" class="glass-btn btn-remove" id="profilePhotoRemove" onclick="removeProfilePhoto()" style="display:none;">
+                                    <svg class="icon"><use href="#i-xmark"></use></svg> <span>Remove photo</span>
+                                </button>
+                            </div>
+                            <small class="form-hint" style="margin:0;">JPG or PNG, max 5MB. Press “Save Profile” to apply changes.</small>
+                        </div>
+                        <input type="file" id="profileImageInput" accept="image/*"
+                            onchange="onProfileImageSelected(event)" style="display: none;">
+                    </div>
+                    <div class="theme-row">
+                        <div>
+                            <div class="theme-row-title"><svg class="icon">
+                                    <use href="#i-palette"></use>
+                                </svg> Appearance</div>
+                            <div class="theme-row-sub">Switch between dark and light mode</div>
+                        </div>
+                        <button class="glass-btn" onclick="toggleTheme()"><svg class="icon theme-icon">
+                                <use href="#i-moon"></use>
+                            </svg> <span>Switch Theme</span></button>
+                    </div>
+                    <form onsubmit="updateProfile(event)" class="stack-form">
+                        <div class="form-group"><label for="profileName">Full Name</label><input type="text"
+                                id="profileName" required maxlength="120" pattern="[A-Za-zÀ-ÿñÑ ]+"></div>
+                        <div class="form-group"><label for="profileEmergency">Emergency Contact</label><input type="tel"
+                                id="profileEmergency" placeholder="Guardian mobile number" maxlength="50"></div>
+                        <button type="submit" class="btn btn-primary btn-block"><svg class="icon">
+                                <use href="#i-floppy-disk"></use>
+                            </svg> <span>Save Profile</span></button>
+                    </form>
+                    <section class="account-danger-zone" aria-labelledby="deleteAccountHeading">
+                        <h2 id="deleteAccountHeading">Delete Account</h2>
+                        <p>Delete your profile information and sign out. Approved occupancy or financial records may be retained in anonymized form for record integrity.</p>
+                        <button type="button" class="btn btn-danger btn-block" onclick="deleteMyAccount()">
+                            <svg class="icon"><use href="#i-xmark"></use></svg>
+                            <span>Delete My Account</span>
+                        </button>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    <!-- FORGOT PASSWORD -->
+    <div id="forgotModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+        <div class="modal-card center fp-card">
+            <div class="fp-steps" aria-hidden="true"><span class="fp-dot active" data-dot="1"></span><span class="fp-dot" data-dot="2"></span><span class="fp-dot" data-dot="3"></span></div>
+
+            <!-- Step 1: ask for ID -->
+            <div class="fp-pane" id="fpStep1">
+                <h2 id="fpTitle">Forgot password?</h2>
+                <p class="modal-subtitle">Enter your System ID and we'll issue a one-time PIN.</p>
+                <div class="form-group" style="text-align:left;">
+                    <label for="fpId">System ID</label>
+                    <input type="text" id="fpId" placeholder="e.g., TENT-00001" autocomplete="off" onkeydown="if(event.key==='Enter'){fpSendPin();}">
+                </div>
+                <div class="fp-note">
+                    <b>Running on localhost:</b> the PIN is delivered to your local PIN inbox instead of email.
+                    <a href="php/pin_inbox.php" target="_blank" rel="noopener">Open PIN Inbox</a>
+                </div>
+                <button class="btn btn-primary btn-block" id="fpSendBtn" onclick="fpSendPin()">Send PIN</button>
+                <button class="glass-btn btn-block" onclick="closeForgotModal()" style="margin-top:8px;">Back to Sign In</button>
+            </div>
+
+            <!-- Step 2: enter PIN -->
+            <div class="fp-pane" id="fpStep2" style="display:none;">
+                <h2>Enter your PIN</h2>
+                <p class="modal-subtitle">Open the <a href="php/pin_inbox.php" target="_blank" rel="noopener">local PIN inbox</a> and type the 6-digit PIN for <b id="fpWho">your account</b>.</p>
+                <div class="form-group">
+                    <input type="text" id="fpPin" class="fp-pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="one-time-code" aria-label="6-digit PIN" oninput="this.value=this.value.replace(/\D/g,''); if(this.value.length===6){fpVerifyPin();}" onkeydown="if(event.key==='Enter'){fpVerifyPin();}">
+                </div>
+                <button class="btn btn-primary btn-block" id="fpVerifyBtn" onclick="fpVerifyPin()">Verify PIN</button>
+                <button class="glass-btn btn-block" id="fpResendBtn" onclick="fpResendPin()" style="margin-top:8px;">Resend PIN</button>
+            </div>
+
+            <!-- Step 3: new password -->
+            <div class="fp-pane" id="fpStep3" style="display:none;">
+                <div class="success-icon-wrap"><svg class="icon"><use href="#i-check"></use></svg></div>
+                <h2>Set a new password</h2>
+                <p class="modal-subtitle">PIN verified. Choose a new password (at least 8 characters).</p>
+                <div class="form-group" style="text-align:left;">
+                    <label for="fpNewPass">New password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="fpNewPass" placeholder="••••••••" minlength="8" autocomplete="new-password" oninput="updatePasswordStrength('fpNewPass', 'fpStrength')" onkeydown="if(event.key==='Enter'){fpResetPassword();}">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('fpNewPass', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                    </div>
+                    <div class="password-strength" id="fpStrength" style="visibility:hidden;">
+                        <div class="password-strength-bar"><div class="password-strength-fill"></div></div>
+                        <span class="password-strength-label"></span>
+                    </div>
+                    <small class="form-hint" id="fpStrengthHint">Minimum 8 characters.</small>
+                </div>
+                <div class="form-group" style="text-align:left;">
+                    <label for="fpNewPass2">Confirm password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="fpNewPass2" placeholder="••••••••" minlength="8" autocomplete="new-password" onkeydown="if(event.key==='Enter'){fpResetPassword();}">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('fpNewPass2', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="fpResetBtn" onclick="fpResetPassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shown to the administrator after an account is created or a password is reset -->
+    <div id="credentialsModal" class="modal-overlay">
+        <div class="modal-card center">
+            <div class="success-icon-wrap"><svg class="icon">
+                    <use href="#i-check"></use>
+                </svg></div>
+            <h2 id="credTitle">Account Created!</h2>
+            <p class="modal-subtitle" id="credSubtitle">Give these sign-in details to the user in person or through a private channel. The temporary password is shown only once.</p>
+            <div class="credentials-box">
+                <p class="cred-label">Name</p>
+                <p class="cred-value" id="modalCredName" style="color:var(--text-secondary);">—</p>
+                <p class="cred-label">System ID</p>
+                <p class="cred-value accent" id="modalCredCode">—</p>
+                <div id="modalCredPassBlock">
+                    <p class="cred-label">Temporary password (hidden until you reveal it)</p>
+                    <div class="cred-pass-row">
+                        <p class="cred-value warning" id="modalCredPass" data-shown="0">••••••••</p>
+                        <button type="button" class="glass-icon-btn" id="credPassToggle" onclick="toggleCredPassword(this)" title="Show / hide password" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                    </div>
+                </div>
+                <p class="cred-line"><b>Role:</b> <span id="modalCredRole"></span></p>
+                <p class="cred-line"><b>Status:</b> <span id="modalCredStatus" class="badge badge-approved"></span></p>
+                <p class="cred-line" style="color:var(--text-secondary);">The user must choose a new password the first time they sign in.</p>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="downloadCredentialsPDF()"><svg class="icon">
+                    <use href="#i-file-arrow-down"></use>
+                </svg> <span>Download Sign-in Slip</span></button>
+            <button class="glass-btn btn-block" onclick="closeCredentialsModal()" style="margin-top:8px;">Done</button>
+        </div>
+    </div>
+
+    <!-- Administrator: create an account -->
+    <div id="createAccountModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="caTitle">
+        <div class="modal-card">
+            <h2 id="caTitle">Create account</h2>
+            <p class="modal-subtitle">The System ID is generated automatically. The new user signs in with it and must choose a new password at first sign-in.</p>
+            <div class="form-group">
+                <label for="caRole">Account type</label>
+                <select id="caRole" onchange="onCreateRoleChange()"></select>
+                <small class="form-hint" id="caRoleHint"></small>
+            </div>
+            <div class="form-group">
+                <label for="caName">Full name</label>
+                <input type="text" id="caName" placeholder="e.g. Maria Santos" maxlength="120" autocomplete="off">
+                <small class="form-hint">Letters and spaces only.</small>
+            </div>
+            <div class="form-group" id="caSpecialtyGroup" style="display:none;">
+                <label for="caSpecialty">Specialty</label>
+                <select id="caSpecialty">
+                    <option value="">— Choose specialty —</option>
+                    <option value="electrical">Electrical</option>
+                    <option value="plumbing">Plumbing</option>
+                    <option value="air_conditioning">Air Conditioning</option>
+                    <option value="carpentry">Carpentry</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="caPassword">Initial password</label>
+                <div class="password-wrap">
+                    <input type="password" id="caPassword" placeholder="Leave empty to generate one" autocomplete="new-password" maxlength="100">
+                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('caPassword', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                </div>
+                <small class="form-hint">Leave empty for a secure random password (recommended), or type one of at least 8 characters.</small>
+            </div>
+            <label class="agree-row" for="caApproveNow" style="margin-top:6px;">
+                <input type="checkbox" id="caApproveNow">
+                <span>Approve this account now. If unticked, it waits for approval on the Approvals page.</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-block" id="caSubmitBtn" onclick="submitCreateAccount(this)" style="margin-top:12px;">Create Account</button>
+            <button type="button" class="glass-btn btn-block" onclick="closeCreateAccountModal()" style="margin-top:8px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Administrator: history of one account -->
+    <div id="accountHistoryModal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2>Account history</h2>
+            <div id="accountHistoryBody"></div>
+            <button type="button" class="glass-btn btn-block" onclick="$('accountHistoryModal').classList.remove('open')" style="margin-top:12px;">Close</button>
+        </div>
+    </div>
+
+    <!-- First sign-in: the user must replace the temporary password and agree to the dorm rules -->
+    <div id="firstLoginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="flTitle">
+        <div class="modal-card">
+            <h2 id="flTitle">Set your new password</h2>
+            <p class="modal-subtitle">Your account was created by an administrator. Choose your own password to continue.</p>
+            <div class="form-group" id="flCurrentGroup">
+                <label for="flCurrent">Temporary password</label>
+                <div class="password-wrap">
+                    <input type="password" id="flCurrent" autocomplete="current-password" maxlength="100">
+                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('flCurrent', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="flNew">New password</label>
+                <div class="password-wrap">
+                    <input type="password" id="flNew" autocomplete="new-password" maxlength="100" oninput="updatePasswordStrength('flNew', 'flStrength')">
+                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('flNew', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                </div>
+                <div class="password-strength" id="flStrength" style="visibility:hidden;">
+                    <div class="password-strength-bar"><div class="password-strength-fill"></div></div>
+                    <span class="password-strength-label"></span>
+                </div>
+                <small class="form-hint" id="flStrengthHint">Minimum 8 characters.</small>
+            </div>
+            <div class="form-group">
+                <label for="flNew2">Repeat new password</label>
+                <div class="password-wrap">
+                    <input type="password" id="flNew2" autocomplete="new-password" maxlength="100" onkeydown="if(event.key==='Enter'){submitFirstLogin(document.getElementById('flBtn'));}">
+                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('flNew2', this)" tabindex="-1" aria-label="Show password"><svg class="icon"><use href="#i-eye"></use></svg></button>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="flBtn" onclick="submitFirstLogin(this)">Continue</button>
+            <button type="button" class="glass-btn btn-block" onclick="cancelFirstLogin()" style="margin-top:8px;">Sign out</button>
+        </div>
+    </div>
+
+    <!-- Dorm rules pop-up: must be scrolled to the bottom before the agreement box unlocks -->
+    <div id="rulesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+        <div class="modal-card rules-modal-card">
+            <h2 id="rulesModalTitle">Read the dorm rules</h2>
+            <p class="modal-subtitle" id="rulesScrollHint">Scroll all the way to the bottom to unlock the agreement box.</p>
+            <div class="rules-board rules-board-tall" id="rulesScroll" tabindex="0" onscroll="onRulesScroll()">
+                        <div class="rules-title">Dorm Rules &amp; Community Agreement</div>
+                        <ol>
+                            <li><b>Respect everyone.</b> No harassment, threats, discrimination or abusive language, including in chat and support messages.</li>
+                            <li><b>Keep the peace.</b> Observe quiet hours at night and keep shared spaces clean.</li>
+                            <li><b>Pay on time.</b> Rent, bills and fees are due on their due dates. Only submit real, accurate payment details.</li>
+                            <li><b>Take care of property.</b> Report damage or faults promptly. Deliberate damage may be charged to the person responsible.</li>
+                            <li><b>Use the system honestly.</b> One account per person, accurate information, no fake repair tickets or payments, and never share your password.</li>
+                            <li><b>Stay safe.</b> No weapons, illegal substances or tampering with fire and safety equipment.</li>
+                            <li><b>Follow staff instructions.</b> Dorm admins, system admins and repairmen act on behalf of the dorm.</li>
+                        </ol>
+                        <div class="rules-warning">
+                            <b>Three strikes:</b> breaking the rules can earn a warning from the Super Admin. After <b>3 warnings</b> your account is suspended automatically and you cannot sign in until the Super Admin reinstates it.
+                        </div>
+            </div>
+            <div class="rules-progress"><div class="rules-progress-fill" id="rulesProgressFill"></div></div>
+            <label class="agree-row agree-locked" id="rulesAgreeRow" for="regAgreeRules">
+                <input type="checkbox" id="regAgreeRules" disabled onchange="onRulesAgreeChange()">
+                <span>I have read and agree to follow the dorm rules above.</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-block" id="rulesConfirmBtn" onclick="confirmRulesAndContinue()" disabled>Agree &amp; Continue</button>
+            <button type="button" class="glass-btn btn-block" onclick="closeRulesModal()" style="margin-top:8px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="roomDetailModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="room-detail-img-wrap"><img id="detailRoomImg" src="" alt="Room"><span id="detailRoomBadge"
+                    class="badge badge-approved">Available</span></div>
+            <h2 id="detailRoomType">Room Title</h2>
+            <p id="detailRoomSub" class="page-subtitle">Room Details</p>
+            <div class="price-row">
+                <div><span class="price-label">Rate/month</span>
+                    <div id="detailRoomPrice" class="price-big">₱0</div>
+                </div>
+                <div><span class="price-label warning">Deposit</span>
+                    <div id="detailRoomDeposit" class="price-mid">₱0</div>
+                </div>
+            </div>
+            <div class="seat-picker-container">
+                <h4><svg class="icon">
+                        <use href="#i-bed"></use>
+                    </svg> Select Bed Slot</h4>
+                <div id="roomVisualContainer"></div>
+            </div>
+            <div class="form-group" style="margin-top:20px;"><label for="detailMoveInDate">Target Move-in
+                    Date</label><input type="date" id="detailMoveInDate" required></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" onclick="confirmApply()"><svg class="icon">
+                        <use href="#i-paper-plane"></use>
+                    </svg> <span>Apply</span></button>
+                <button type="button" class="glass-btn" onclick="closeRoomDetail()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="roomEditModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-bed"></use>
+                </svg> Add / Edit Room</h3>
+            <form onsubmit="saveRoom(event)" class="stack-form">
+                <input type="hidden" id="modalRoomEditId">
+                <div class="form-group"><label>Room ID</label><input type="text" id="modalRoomNumber" required inputmode="numeric" pattern="[0-9]{1,9}"
+                        maxlength="9" placeholder="Numbers only, e.g. 101" oninput="this.value=this.value.replace(/[^0-9]/g,'')"><small class="form-hint">Numbers only (no letters or symbols).</small></div>
+                <div class="form-group">
+                    <label>Room Photo</label>
+                    <div class="img-upload-box" id="roomImageDrop" onclick="document.getElementById('roomImageFile').click()">
+                        <svg class="icon"><use href="#i-cloud-arrow-up"></use></svg>
+                        <div>Click to upload a photo (max 5MB)</div>
+                    </div>
+                    <div class="img-preview-wrap" id="roomImageWrap" style="display:none;">
+                        <img id="roomImagePreview" src="" alt="Room photo preview">
+                        <div class="img-preview-actions">
+                            <button type="button" class="glass-btn" onclick="document.getElementById('roomImageFile').click()">
+                                <svg class="icon"><use href="#i-image"></use></svg> <span>Change photo</span>
+                            </button>
+                            <button type="button" class="glass-btn btn-remove" onclick="removeRoomImage()">
+                                <svg class="icon"><use href="#i-xmark"></use></svg> <span>Remove photo</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="roomImageFile" accept="image/*" style="display:none;" onchange="onRoomImageSelected(event)">
+                </div>
+                <div class="form-group"><label>Type Name</label><input type="text" id="modalRoomType"
+                        placeholder="e.g. Aircon Solo Suite" required maxlength="120"></div>
+                <div class="form-group"><label>Bed Capacity</label><input type="number" id="modalRoomCapacity" min="1"
+                        max="8" required><small class="form-hint">Minimum 1, maximum 8 beds per room.</small></div>
+                <div class="form-group"><label>Monthly Rate (₱)</label><input type="number" id="modalRoomPrice" min="0"
+                        max="100000" step="0.01" required></div>
+                <div class="form-group"><label>Security Deposit (₱)</label><input type="number" id="modalRoomDeposit"
+                        min="0" max="100000" step="0.01" required></div>
+                <div class="form-group">
+                    <label>Class Type (room layout)</label>
+                    <select id="modalRoomLayout" onchange="updateLayoutGuide()" required>
+                        <option value="standard">Standard — 2 columns, 4-6 beds</option>
+                        <option value="wide">Wide — 3 columns, 6-8 beds</option>
+                        <option value="bunk">Bunk — 2x2 stacked</option>
+                        <option value="solo">Solo — 1 private bed</option>
+                        <option value="cols-3">Cols-3 — 3 columns grid</option>
+                        <option value="studio">Studio — open layout</option>
+                    </select>
+                </div>
+                <div id="layoutGuideBox" class="layout-guide">
+                    <div class="layout-guide-title"><svg class="icon">
+                            <use href="#i-circle-info"></use>
+                        </svg> Layout Guide</div>
+                    <div id="layoutGuideContent" class="layout-guide-content"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary"><svg class="icon">
+                            <use href="#i-floppy-disk"></use>
+                        </svg> <span>Save</span></button>
+                    <button type="button" class="glass-btn" onclick="closeRoomModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminApprovalModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-calendar-check"></use>
+                </svg> Approve Application</h3>
+            <form onsubmit="confirmApprove(event)" class="stack-form">
+                <div class="form-group"><label>Monthly Rate (₱)</label><input type="number" id="approvePaymentAmount"
+                        min="0" step="0.01" required></div>
+                <div class="form-group"><label>Security Deposit (₱)</label><input type="number"
+                        id="approveDepositAmount" min="0" step="0.01" required></div>
+                <div class="form-group"><label>Monthly Due Date</label><input type="date" id="approveDueDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Approve</span></button>
+                    <button type="button" class="glass-btn" onclick="closeApproveModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="vacateModal" class="modal-overlay">
+        <div class="modal-card mo-card">
+            <h3><svg class="icon">
+                    <use href="#i-door-open"></use>
+                </svg> Request to Leave This Room</h3>
+            <form onsubmit="confirmVacate(event)" class="stack-form">
+                <p id="vacateRoomInfo" class="form-hint"></p>
+                <div class="form-group"><label for="vacateReason">Why are you leaving? *</label>
+                    <select id="vacateReason" required onchange="onVacateReasonChange()"></select></div>
+                <div class="form-group"><label for="vacateDetail">More details <span id="vacateDetailReq">(optional)</span></label>
+                    <textarea id="vacateDetail" rows="3" maxlength="200"
+                        placeholder="Tell us what happened so we can improve..."></textarea></div>
+                <div class="form-group"><label for="vacateDate">Date you plan to move out *</label>
+                    <input type="date" id="vacateDate" required onchange="moEstimateSoon()" oninput="moEstimateSoon()"></div>
+                <div id="vacateBillWarning" class="payment-info-box" style="display:none;"></div>
+                <div id="vacateEstimate"></div>
+                <p class="form-hint">An administrator must approve your request. You keep your room until then, and you can cancel the request any time before it is approved.</p>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-danger"><svg class="icon">
+                            <use href="#i-door-open"></use>
+                        </svg> <span>Send Request</span></button>
+                    <button type="button" class="glass-btn" onclick="closeVacateModal()">Keep my room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-money-bill-wave"></use>
+                </svg> <span id="paymentModalTitle">Record Payment</span></h3>
+            <form onsubmit="recordPayment(event)" class="stack-form">
+                <div class="form-group" id="paymentTenantGroup"><label for="paymentTenant">Tenant *</label><select
+                        id="paymentTenant" onchange="onPaymentTenantChange()"></select></div>
+                <div id="paymentTenantInfo" class="payment-info-box" style="display:none;"></div>
+                <div class="form-group"><label for="paymentType">Payment Type *</label><select id="paymentType" required
+                        onchange="onPaymentTypeChange()">
+                        <option value="rent">Monthly Rent</option>
+                        <option value="advance">Advance Payment</option>
+                        <option value="deposit">Add to Deposit</option>
+                        <option value="other">Other</option>
+                    </select></div>
+                <div class="form-group"><label for="paymentAmount">Amount (₱) *</label><input type="number"
+                        id="paymentAmount" min="0.01" step="0.01" required placeholder="0.00"><small class="form-hint"
+                        id="paymentAmountHint"></small></div>
+                <div class="form-group"><label for="paymentDate">Payment Date *</label><input type="date"
+                        id="paymentDate" required></div>
+                <div class="form-group"><label for="paymentMethod">Method *</label><select id="paymentMethod" required>
+                        <option value="Cash">Cash</option>
+                        <option value="GCash">GCash</option>
+                        <option value="Maya">Maya</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select></div>
+                <div class="form-group"><label for="paymentRef">Reference # (optional)</label><input type="text"
+                        id="paymentRef" maxlength="80"></div>
+                <div class="form-group"><label for="paymentNotes">Notes (optional)</label><textarea id="paymentNotes"
+                        rows="2" maxlength="500"></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="paymentSubmitBtn"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Submit</span></button>
+                    <button type="button" class="glass-btn" onclick="closePaymentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="rejectPaymentModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-circle-xmark"></use>
+                </svg> Reject Payment</h3>
+            <form onsubmit="confirmRejectPayment(event)" class="stack-form">
+                <input type="hidden" id="rejectPaymentId">
+                <div class="form-group"><label for="rejectReason">Reason for rejection *</label><textarea
+                        id="rejectReason" rows="3" required maxlength="255"
+                        placeholder="e.g. Amount doesn't match bill"></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-danger"><svg class="icon">
+                            <use href="#i-xmark"></use>
+                        </svg> <span>Reject</span></button>
+                    <button type="button" class="glass-btn" onclick="closeRejectPaymentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="useDepositModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-hand-holding-dollar"></use>
+                </svg> Use Deposit Balance</h3>
+            <form onsubmit="confirmUseDeposit(event)" class="stack-form">
+                <input type="hidden" id="useDepositTenantId">
+                <div id="useDepositInfo" class="payment-info-box"></div>
+                <div class="form-group"><label for="useDepositBill">Apply to Bill *</label><select id="useDepositBill"
+                        required onchange="onUseDepositBillChange()">
+                        <option value="">-- Select unpaid bill --</option>
+                    </select></div>
+                <div class="form-group"><label for="useDepositAmount">Amount (₱) *</label><input type="number"
+                        id="useDepositAmount" min="0.01" step="0.01" required></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-warning"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Apply Deposit</span></button>
+                    <button type="button" class="glass-btn" onclick="closeUseDepositModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="ledgerModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-hand-holding-dollar"></use>
+                </svg> Record Entry</h3>
+            <form id="ledForm" onsubmit="ledgerSave(event)" class="stack-form">
+                <div class="form-group"><label for="ledType">What is it? *</label>
+                    <select id="ledType" class="glass-select" required onchange="ledgerTypeChanged()">
+                        <option value="expense">Expense — money the dorm spent</option>
+                        <option value="refund">Refund — money handed back to a tenant</option>
+                        <option value="deduction">Deposit deduction — part of a deposit the dorm keeps</option>
+                    </select></div>
+                <div class="form-group"><label for="ledCategory">Category *</label>
+                    <select id="ledCategory" class="glass-select" required onchange="ledgerCheckDeposit()"></select></div>
+                <div class="form-group" id="ledTenantGroup" hidden><label for="ledTenantSel">Tenant *</label>
+                    <select id="ledTenantSel" class="glass-select" onchange="ledgerCheckDeposit()"></select></div>
+                <div id="ledDepositInfo" class="payment-info-box" hidden></div>
+                <div class="grid-2">
+                    <div class="form-group"><label for="ledAmount">Amount (₱) *</label><input type="number" id="ledAmount" min="0.01" max="1000000" step="0.01" required></div>
+                    <div class="form-group"><label for="ledDate">Date *</label><input type="date" id="ledDate" required></div>
+                </div>
+                <div class="form-group"><label for="ledPayee" id="ledPayeeLabel">Paid to (optional)</label><input type="text" id="ledPayee" maxlength="120" autocomplete="off"></div>
+                <div class="form-group"><label for="ledRef">Receipt / reference no. (optional)</label><input type="text" id="ledRef" maxlength="60" autocomplete="off"></div>
+                <div class="form-group"><label for="ledDesc">Description *</label><textarea id="ledDesc" rows="3" minlength="3" maxlength="255" required placeholder="What was this for?"></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="ledSaveBtn"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Save Entry</span></button>
+                    <button type="button" class="glass-btn" onclick="closeLedgerModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="ledgerVoidModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Void Entry</h3>
+            <form onsubmit="ledgerVoidConfirm(event)" class="stack-form">
+                <div id="ledVoidInfo" class="payment-info-box"></div>
+                <p class="led-sub">The entry stays in the history but no longer counts in any total. This cannot be undone.</p>
+                <div class="form-group"><label for="ledVoidReason">Reason *</label><textarea id="ledVoidReason" rows="3" minlength="3" maxlength="255" required></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-danger" id="ledVoidBtn"><span>Void Entry</span></button>
+                    <button type="button" class="glass-btn" onclick="closeLedgerVoid()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="moveoutModal" class="modal-overlay">
+        <div class="modal-card mo-card">
+            <h3><svg class="icon">
+                    <use href="#i-door-open"></use>
+                </svg> Review Move-out &amp; Settle Deposit</h3>
+            <form onsubmit="moApprove(event)" class="stack-form" autocomplete="off">
+                <div class="payment-info-box" id="moInfo"></div>
+                <div class="form-group"><label for="moCheckout">Check-out date (the day the tenant actually leaves) *</label>
+                    <input type="date" id="moCheckout" required onchange="moPreview()"></div>
+                <div id="moWarn"></div>
+                <div id="moLines"></div>
+                <div class="form-group"><label>Inspection findings (damage, final utilities, other)</label>
+                    <div id="moManualRows"></div>
+                    <button type="button" class="glass-btn btn-sm" onclick="moAddManual()">+ Add a charge</button></div>
+                <div id="moTotals" class="mo-totals"></div>
+                <div class="grid-2" id="moRefundWrap">
+                    <div class="form-group"><label for="moRefundMethod">Refund paid by *</label>
+                        <select id="moRefundMethod" class="glass-select">
+                            <option value="">-- Choose --</option>
+                            <option>Cash</option>
+                            <option>GCash</option>
+                            <option>Bank transfer</option>
+                            <option>Check</option>
+                        </select></div>
+                </div>
+                <div class="form-group"><label for="moRefundReason">Refund reason / remarks * <span class="led-sub">(shown to the tenant and kept in the history)</span></label>
+                    <textarea id="moRefundReason" rows="2" minlength="3" maxlength="255" required
+                        placeholder="e.g. Room left clean, deposit returned less short-notice charge"></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="moApproveBtn" disabled><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Approve &amp; Refund</span></button>
+                    <button type="button" class="glass-btn" onclick="closeMoReview()">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="moveoutRejectModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Decline Move-out Request</h3>
+            <form onsubmit="moRejectConfirm(event)" class="stack-form">
+                <div id="moRejectInfo" class="payment-info-box"></div>
+                <div class="form-group"><label for="moRejectReason">Reason (the tenant will read this) *</label>
+                    <textarea id="moRejectReason" rows="3" minlength="5" maxlength="255" required></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-danger" id="moRejectBtn"><span>Decline Request</span></button>
+                    <button type="button" class="glass-btn" onclick="closeMoReject()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="moveoutViewModal" class="modal-overlay">
+        <div class="modal-card mo-card">
+            <h3>Move-out Details</h3>
+            <div id="moViewBody"></div>
+            <div class="modal-actions">
+                <button type="button" class="glass-btn btn-block" onclick="closeMoView()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="billModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-file-invoice-dollar"></use>
+                </svg> Generate Bill</h3>
+            <form onsubmit="generateBill(event)" class="stack-form">
+                <div class="form-group"><label>Tenant</label><select id="billTenant" required></select></div>
+                <div class="form-group"><label>Billing Period</label><input type="month" id="billPeriod" required></div>
+                <hr class="divider">
+                <h4 class="form-section-title"><svg class="icon">
+                        <use href="#i-wrench"></use>
+                    </svg> Meter Readings</h4>
+                <div class="grid-2">
+                    <div class="form-group"><label>Prev. Electric (kWh)</label><input type="number" id="billElecPrev"
+                            min="0" step="0.01" required value="0"></div>
+                    <div class="form-group"><label>Curr. Electric (kWh)</label><input type="number" id="billElecCurr"
+                            min="0" step="0.01" required value="0"></div>
+                    <div class="form-group"><label>Prev. Water (m³)</label><input type="number" id="billWaterPrev"
+                            min="0" step="0.01" required value="0"></div>
+                    <div class="form-group"><label>Curr. Water (m³)</label><input type="number" id="billWaterCurr"
+                            min="0" step="0.01" required value="0"></div>
+                </div>
+                <div id="billPreview" class="bill-preview"></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Generate</span></button>
+                    <button type="button" class="glass-btn" onclick="closeBillModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="billEditModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-pen-to-square"></use>
+                </svg> Correct Meter Readings</h3>
+            <form onsubmit="saveBillEdit(event)" class="stack-form">
+                <div id="billEditInfo" class="payment-info-box"></div>
+                <div class="grid-2">
+                    <div class="form-group"><label for="billEditElecPrev">Prev. Electric (kWh)</label><input type="number" id="billEditElecPrev"
+                            min="0" step="0.01" required></div>
+                    <div class="form-group"><label for="billEditElecCurr">Curr. Electric (kWh)</label><input type="number" id="billEditElecCurr"
+                            min="0" step="0.01" required></div>
+                    <div class="form-group"><label for="billEditWaterPrev">Prev. Water (m³)</label><input type="number" id="billEditWaterPrev"
+                            min="0" step="0.01" required></div>
+                    <div class="form-group"><label for="billEditWaterCurr">Curr. Water (m³)</label><input type="number" id="billEditWaterCurr"
+                            min="0" step="0.01" required></div>
+                </div>
+                <div id="billEditPreview" class="bill-preview"></div>
+                <div class="form-group"><label for="billEditReason">Reason for the correction * <small>(the tenant will see this)</small></label>
+                    <textarea id="billEditReason" rows="3" required minlength="5" maxlength="255"
+                        placeholder="e.g. Water meter was misread; the correct reading is 1,245"></textarea></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="billEditSaveBtn"><svg class="icon">
+                            <use href="#i-check"></use>
+                        </svg> <span>Save correction</span></button>
+                    <button type="button" class="glass-btn" onclick="closeBillEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="billHistoryModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3><svg class="icon">
+                    <use href="#i-clock"></use>
+                </svg> Bill Corrections</h3>
+            <div id="billHistoryContent"></div>
+            <div class="modal-actions">
+                <button type="button" class="glass-btn btn-block" onclick="closeBillHistory()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="userProfileModal" class="modal-overlay">
+        <div class="modal-card">
+            <div id="userProfileContent"></div>
+            <div class="modal-actions">
+                <button type="button" class="glass-btn btn-block" onclick="closeUserProfileModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tenantNotesModal" class="modal-overlay">
+        <div class="modal-card notes-card">
+            <div id="tenantNotesContent"></div>
+            <div class="modal-actions">
+                <button type="button" class="glass-btn btn-block" onclick="closeTenantNotes()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mhModal" class="modal-overlay">
+        <div class="modal-card notes-card">
+            <div id="mhContent"></div>
+            <div class="modal-actions">
+                <button type="button" class="glass-btn btn-block" onclick="closeMhModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=31"></script>
+    <script src="js/ledger.js?v=1"></script>
+    <script src="js/moveout.js?v=1"></script>
+</body>
+
+</html>
